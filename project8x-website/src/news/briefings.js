@@ -50,6 +50,44 @@ const governanceBriefing = {
   publishedAt: "2026-11-19T23:23:00Z",
   stories: [
     {
+      id: "governance-cisa-agentic-offensive-frameworks-2026-11",
+      slotLabel: "Identity & access",
+      category: "Identity & access",
+      categorySecondary: "Audit record",
+      summary:
+        "CISA’s Nov 30 alert says threat actors are using LLM-driven agentic offensive frameworks such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI to increase the speed and scale of intrusions, that it has responded to numerous such incidents across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure, and urges least privilege, tamper-protected centralized logs, and designated people authorized to take preapproved containment actions.",
+      headline:
+        "CISA warns threat actors are using agentic offensive frameworks against federal agencies and critical infrastructure",
+      take:
+        "CISA’s Nov 30 alert says threat actors are using LLM-driven agentic offensive frameworks such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI to increase the speed and scale of intrusions, that it has responded to numerous such incidents across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure, and urges least privilege, tamper-protected centralized logs, and designated people authorized to take preapproved containment actions.",
+      whyItMatters:
+        "CISA’s call to give non-human identities only the access they need, keep logs out of reach of tampering, and name people with preapproved containment authority applies equally to the agents an organization runs itself, which is the oversight layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      sourceName: "CISA",
+      date: "2026-11-30",
+      status: "current",
+    },
+    {
+      id: "governance-ico-agentic-ai-user-controls-2026-11",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Governed provisioning",
+      summary:
+        "In a Nov 24 blog, the UK Information Commissioner’s Office said organizations developing, deploying, or integrating consumer-facing AI agents must build in privacy by design and meaningful user controls, flagged the dynamic nature of agent data-access permissions as a security risk, said it will act where organizations rush to market without such controls, and said agentic AI guidance is due in spring 2027.",
+      headline:
+        "UK ICO tells agentic AI developers to build meaningful user controls and warns it will act on services that don’t",
+      take:
+        "In a Nov 24 blog, the UK Information Commissioner’s Office said organizations developing, deploying, or integrating consumer-facing AI agents must build in privacy by design and meaningful user controls, flagged the dynamic nature of agent data-access permissions as a security risk, said it will act where organizations rush to market without such controls, and said agentic AI guidance is due in spring 2027.",
+      whyItMatters:
+        "Regulators now expect organizations to show what an agent may access, when it must ask for approval, and how those limits hold over time, which calls for scoped permissions, approval gates, and an audit record, the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities",
+      sourceName: "UK Information Commissioner’s Office",
+      date: "2026-11-24",
+      status: "current",
+    },
+    {
       id: "governance-anthropic-unintended-actions-2026-10",
       slotLabel: "Containment",
       headline:
@@ -662,7 +700,7 @@ const governanceBriefing = {
       sourceUrl: "https://depi.security/blog/20261111-backdooring-codex/",
       sourceName: "Depi",
       date: "2026-11-11",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-trajectory-gemini-argon-epoch-2026-11",
@@ -681,7 +719,7 @@ const governanceBriefing = {
         "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
       sourceName: "Trajectory Labs",
       date: "2026-11-13",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-bonta-openai-agent-loss-of-control-2026-11",
