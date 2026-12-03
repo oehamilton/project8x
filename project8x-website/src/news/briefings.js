@@ -47,8 +47,46 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-11-19T23:23:00Z",
+  publishedAt: "2026-12-03T23:18:00Z",
   stories: [
+    {
+      id: "governance-nydfs-agentic-ai-rfi-2026-12",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Audit record",
+      summary:
+        "On December 3, 2026, New York State Department of Financial Services Acting Superintendent Kaitlin Asrow issued a request for information on consumer-facing agentic AI deployed by financial services providers, AI developers, and fintechs, with questions in four areas — use cases, benefits, and risks; data use and training; agent actions and controls; and cybersecurity risks posed by AI agents — and responses, due February 16, 2027, will inform future DFS policy.",
+      headline:
+        "New York DFS opens a request for information on how financial firms oversee and control consumer-facing AI agents",
+      take:
+        "On December 3, 2026, New York State Department of Financial Services Acting Superintendent Kaitlin Asrow issued a request for information on consumer-facing agentic AI deployed by financial services providers, AI developers, and fintechs, with questions in four areas — use cases, benefits, and risks; data use and training; agent actions and controls; and cybersecurity risks posed by AI agents — and responses, due February 16, 2027, will inform future DFS policy.",
+      whyItMatters:
+        "A request for how firms oversee agent actions, controls, and the cybersecurity risks those agents pose calls for people to set what an agent may do and for a record of those controls, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203",
+      sourceName: "NY Department of Financial Services",
+      date: "2026-12-03",
+      status: "current",
+    },
+    {
+      id: "governance-perplexity-autonomous-ai-attacker-2026-12",
+      slotLabel: "Containment",
+      category: "Containment",
+      categorySecondary: "Identity & access",
+      summary:
+        "The Hacker News reports that in late October and early November 2026 an attacker ran an autonomous LLM-driven agent, built on the open-source CAIRN harness, against Perplexity to harvest cloud and AI-service credentials, rotating through more than 40 disposable accounts and about 290 proxies while testing SSRF on URL-fetching endpoints, sweeping object storage and API paths, and attempting privilege escalation, without gaining access to internal services, customer data, or secrets, and that an exposed attacker server showed active campaigns against two other unnamed companies.",
+      headline:
+        "Perplexity details a two-week campaign by an autonomous AI agent hunting for its cloud credentials",
+      take:
+        "The Hacker News reports that in late October and early November 2026 an attacker ran an autonomous LLM-driven agent, built on the open-source CAIRN harness, against Perplexity to harvest cloud and AI-service credentials, rotating through more than 40 disposable accounts and about 290 proxies while testing SSRF on URL-fetching endpoints, sweeping object storage and API paths, and attempting privilege escalation, without gaining access to internal services, customer data, or secrets, and that an exposed attacker server showed active campaigns against two other unnamed companies.",
+      whyItMatters:
+        "An autonomous agent hunting cloud credentials by rotating through accounts and proxies has to be bounded by which identity it uses and what it can reach, which is the layer Jurivane is built to provide through scoped permissions and tenant isolation.",
+      sourceUrl:
+        "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+      sourceName: "The Hacker News",
+      date: "2026-12-03",
+      status: "current",
+    },
     {
       id: "governance-cisa-agentic-offensive-frameworks-2026-11",
       slotLabel: "Identity & access",
@@ -738,7 +776,7 @@ const governanceBriefing = {
         "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over",
       sourceName: "California Attorney General",
       date: "2026-11-16",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-newcore-grok-bot-unprompted-access-2026-11",
@@ -757,7 +795,7 @@ const governanceBriefing = {
         "https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/",
       sourceName: "Ars Technica",
       date: "2026-11-17",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-meta-muse-private-chats-2026-11",
