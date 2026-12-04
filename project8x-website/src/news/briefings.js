@@ -47,8 +47,45 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-03T23:18:00Z",
+  publishedAt: "2026-12-04T23:20:00Z",
   stories: [
+    {
+      id: "governance-rbi-model-risk-guidance-2026-12",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Targeted stop",
+      summary:
+        "On December 3, 2026, the Reserve Bank of India issued the final Guidance on Regulatory Principles for Model Risk Management, 2026, for regulated entities including commercial banks, small finance banks, payments banks, urban and rural co-operative banks, and non-banking financial companies, and the guidance says those entities should define the scope of AI models, including generative, agentic, foundational, and frontier models, and put in place controls commensurate with their risk, nature, and capabilities, robust human oversight including human-in-command arrangements such as human-in-the-loop and human-on-the-loop and override, suspension, or deactivation mechanisms including kill-switch arrangements, red-teaming or equivalent testing of the effectiveness of those override, suspension, or deactivation mechanisms, and compensating controls such as enhanced monitoring and appropriate human oversight where full explainability is not achievable, such as in generative or agentic AI models.",
+      headline:
+        "Reserve Bank of India issues final model risk guidance calling for kill-switch arrangements and human oversight of agentic AI",
+      take:
+        "On December 3, 2026, the Reserve Bank of India issued the final Guidance on Regulatory Principles for Model Risk Management, 2026, for regulated entities including commercial banks, small finance banks, payments banks, urban and rural co-operative banks, and non-banking financial companies, and the guidance says those entities should define the scope of AI models, including generative, agentic, foundational, and frontier models, and put in place controls commensurate with their risk, nature, and capabilities, robust human oversight including human-in-command arrangements such as human-in-the-loop and human-on-the-loop and override, suspension, or deactivation mechanisms including kill-switch arrangements, red-teaming or equivalent testing of the effectiveness of those override, suspension, or deactivation mechanisms, and compensating controls such as enhanced monitoring and appropriate human oversight where full explainability is not achievable, such as in generative or agentic AI models.",
+      whyItMatters:
+        "When model-risk guidance calls for human-in-the-loop oversight, kill-switch arrangements, and enhanced monitoring where full explainability is not achievable, stop authority and that oversight have to sit with people outside the model, which is the layer Jurivane is built to provide.",
+      sourceUrl: "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113",
+      sourceName: "Reserve Bank of India",
+      date: "2026-12-03",
+      status: "current",
+    },
+    {
+      id: "governance-doj-si-compliance-guidance-2026-12",
+      slotLabel: "Monitoring",
+      category: "Monitoring",
+      categorySecondary: "Governed provisioning",
+      summary:
+        "On December 3, 2026, the United States Department of Justice, in coordination with its Super Intelligence (SI) Task Force, announced guidance that prosecutors will use when evaluating corporate compliance programs at companies that develop, deploy, or use SI, and Associate Deputy Attorney General Stephen Weiss, who also co-chairs the SI Task Force, said that when participants across the SI ecosystem scope agent authority, monitor impact in real time, and welcome independent testing, “we can better protect the American people and maximize the benefits of SI”.",
+      headline:
+        "Department of Justice Super Intelligence Task Force issues corporate compliance guidance for companies that develop, deploy, or use SI",
+      take:
+        "On December 3, 2026, the United States Department of Justice, in coordination with its Super Intelligence (SI) Task Force, announced guidance that prosecutors will use when evaluating corporate compliance programs at companies that develop, deploy, or use SI, and Associate Deputy Attorney General Stephen Weiss, who also co-chairs the SI Task Force, said that when participants across the SI ecosystem scope agent authority, monitor impact in real time, and welcome independent testing, “we can better protect the American people and maximize the benefits of SI”.",
+      whyItMatters:
+        "When a prosecutor’s evaluation of companies that develop, deploy, or use Super Intelligence turns on whether they scope agent authority and monitor impact in real time, those limits and that monitoring have to be set outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance",
+      sourceName: "US Department of Justice",
+      date: "2026-12-03",
+      status: "current",
+    },
     {
       id: "governance-nydfs-agentic-ai-rfi-2026-12",
       slotLabel: "Human authority",
@@ -814,7 +851,7 @@ const governanceBriefing = {
         "https://arstechnica.com/tech-policy/2026/11/muse-privacy-invasions-are-freaking-out-meta-staffers-internal-chats-show/",
       sourceName: "Ars Technica",
       date: "2026-11-18",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-california-shutdown-protocols-2026-11",
@@ -833,7 +870,7 @@ const governanceBriefing = {
         "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/",
       sourceName: "Office of Governor Gavin Newsom",
       date: "2026-11-18",
-      status: "current",
+      status: "archived",
     },
   ],
 };
