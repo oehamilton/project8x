@@ -825,7 +825,7 @@ function ServiceDetail() {
 
       {/* Overview Section */}
       <div className="mb-12">
-        <div className="bg-gray-800/40 backdrop-blur-sm border border-gray-600/50 rounded-lg p-8">
+        <div className="bg-gray-800/40 backdrop-blur-xs border border-gray-600/50 rounded-lg p-8">
           <h2 className="text-2xl font-bold text-gray-200 drop-shadow-lg mb-4">
             Overview
           </h2>
@@ -845,7 +845,7 @@ function ServiceDetail() {
             {service.content.keySolutions.map((solution, index) => (
               <div
                 key={index}
-                className="bg-gray-800/40 backdrop-blur-sm border border-gray-600/50 rounded-lg p-6 hover:bg-gray-800/60 transition-all duration-300"
+                className="bg-gray-800/40 backdrop-blur-xs border border-gray-600/50 rounded-lg p-6 hover:bg-gray-800/60 transition-all duration-300"
               >
                 <h3 className="text-lg font-bold text-blue-400 drop-shadow-lg mb-3">
                   {solution.title}
@@ -869,7 +869,7 @@ function ServiceDetail() {
             {service.content.coreServices.map((serviceItem, index) => (
               <div
                 key={index}
-                className="bg-gray-800/40 backdrop-blur-sm border border-gray-600/50 rounded-lg p-6 hover:bg-gray-800/60 transition-all duration-300"
+                className="bg-gray-800/40 backdrop-blur-xs border border-gray-600/50 rounded-lg p-6 hover:bg-gray-800/60 transition-all duration-300"
               >
                 <h3 className="text-lg font-bold text-green-400 drop-shadow-lg mb-3">
                   {serviceItem.title}
@@ -893,7 +893,7 @@ function ServiceDetail() {
             {service.content.bestPractices.map((practice, index) => (
               <div
                 key={index}
-                className="bg-gray-800/40 backdrop-blur-sm border border-gray-600/50 rounded-lg p-6 hover:bg-gray-800/60 transition-all duration-300"
+                className="bg-gray-800/40 backdrop-blur-xs border border-gray-600/50 rounded-lg p-6 hover:bg-gray-800/60 transition-all duration-300"
               >
                 <h3 className="text-lg font-bold text-green-400 drop-shadow-lg mb-3">
                   {practice.title}
@@ -910,7 +910,7 @@ function ServiceDetail() {
       {/* Conclusion Section */}
       {service.content.conclusion && (
         <div className="mb-12">
-          <div className="bg-gray-800/40 backdrop-blur-sm border border-gray-600/50 rounded-lg p-8">
+          <div className="bg-gray-800/40 backdrop-blur-xs border border-gray-600/50 rounded-lg p-8">
             <h2 className="text-2xl font-bold text-gray-200 drop-shadow-lg mb-4">
               Conclusion
             </h2>
@@ -923,7 +923,7 @@ function ServiceDetail() {
 
       {/* Call to Action */}
       <div className="text-center">
-        <div className="bg-gray-800/40 backdrop-blur-sm border border-gray-600/50 rounded-lg p-8 max-w-3xl mx-auto">
+        <div className="bg-gray-800/40 backdrop-blur-xs border border-gray-600/50 rounded-lg p-8 max-w-3xl mx-auto">
           <h2 className="text-xl font-bold text-gray-200 mb-4">
             Need an architect on this scope?
           </h2>

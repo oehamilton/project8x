@@ -1,6 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-charcoal: #0b1220;
+  --color-charcoal-deep: #070d18;
+  --color-charcoal-shell: #0b1220;
+  --color-charcoal-frame: #0b1220;
+  --color-charcoal-surface: #121a2c;
+
+  --color-cyan: #8ecae6;
+  --color-cyan-fill: #1b8bb8;
+  --color-cyan-ink: #041018;
+
+  --color-teal: #156082;
+  --color-teal-bright: #1b8bb8;
+
+  --color-amber: #e2a23a;
+  --color-amber-hover: #f0b85a;
+  --color-amber-ink: #1c1406;
+
+  --color-space-blue: #156082;
+
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+
+  --radius-card: 12px;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
