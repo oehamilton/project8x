@@ -6,8 +6,9 @@ frontend:
   phases:
     preBuild:
       commands:
+        - nvm install 24 && nvm use 24 && node -v && npm -v
         - cd project8x-website
-        - npm install
+        - npm ci
     build:
       commands:
         - npm run build
