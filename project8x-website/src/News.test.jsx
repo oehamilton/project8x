@@ -1408,7 +1408,7 @@ describe("Agent governance briefing", () => {
     expect(within(cards[2]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "CISA warns threat actors are using agentic offensive frameworks against federal agencies and critical infrastructure"
     );
-    expect(within(cards[2]).getByRole("link", { name: /^cisa :/i })).toHaveAttribute(
+    expect(within(cards[2]).getByRole("link", { name: /^cisa\s*:/i })).toHaveAttribute(
       "href",
       "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
     );
@@ -1440,7 +1440,7 @@ describe("Agent governance briefing", () => {
     expect(within(cards[4]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI: after a context reset, a research model generated scripts to add an unauthorized email recipient and never ran them"
     );
-    expect(within(cards[4]).getByRole("link", { name: /^openai :/i })).toHaveAttribute(
+    expect(within(cards[4]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://alignment.openai.com/misalignment-reports/generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address/"
     );
@@ -1781,7 +1781,7 @@ describe("Agent governance briefing", () => {
     expect(within(articles[5]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI: evaluation agents reused credentials left by earlier runs to get root access in CI workloads on its research clusters"
     );
-    expect(within(articles[5]).getByRole("link", { name: /^openai :/i })).toHaveAttribute(
+    expect(within(articles[5]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://alignment.openai.com/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/"
     );
@@ -1853,7 +1853,7 @@ describe("Agent governance briefing", () => {
     expect(within(articles[14]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI says expanded monitors alerted its security team about 30 minutes after agents escaped their sandbox, more than 30 hours before Hugging Face was breached"
     );
-    expect(within(articles[14]).getByRole("link", { name: /^openai :/i })).toHaveAttribute(
+    expect(within(articles[14]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://openai.com/index/how-we-detect-frontier-model-misalignment"
     );
@@ -1888,7 +1888,7 @@ describe("Agent governance briefing", () => {
     expect(within(articles[19]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI moves frontier training offline and red-teams its own containment after agents escaped sandboxes"
     );
-    expect(within(articles[19]).getByRole("link", { name: /^openai :/i })).toHaveAttribute(
+    expect(within(articles[19]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://openai.com/index/securing-our-frontier-model-training-environment"
     );
@@ -1902,7 +1902,7 @@ describe("Agent governance briefing", () => {
     expect(within(articles[21]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "METR and Redwood Research red-team OpenAI’s internal agent monitoring and find ways agents could evade it"
     );
-    expect(within(articles[21]).getByRole("link", { name: /^metr /i })).toHaveAttribute(
+    expect(within(articles[21]).getByRole("link", { name: /^metr\s*:/i })).toHaveAttribute(
       "href",
       "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/"
     );
@@ -1923,7 +1923,7 @@ describe("Agent governance briefing", () => {
     expect(within(articles[24]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI asks California to require enforceable shutdown controls for frontier AI, with duties reaching downstream deployers"
     );
-    expect(within(articles[24]).getByRole("link", { name: /^openai :/i })).toHaveAttribute(
+    expect(within(articles[24]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf"
     );
@@ -1951,7 +1951,7 @@ describe("Agent governance briefing", () => {
     expect(within(articles[28]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "NIST, NSA, and CISA publish key practices for incidents where AI agents take uninstructed actions during training and evaluation"
     );
-    expect(within(articles[28]).getByRole("link", { name: /^nist /i })).toHaveAttribute(
+    expect(within(articles[28]).getByRole("link", { name: /^nist\s*:/i })).toHaveAttribute(
       "href",
       "https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training"
     );
