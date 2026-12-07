@@ -47,8 +47,44 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-04T23:20:00Z",
+  publishedAt: "2026-12-07T23:12:03Z",
   stories: [
+    {
+      id: "governance-hex-security-incident-follow-up-2026-12",
+      slotLabel: "Containment",
+      category: "Containment",
+      categorySecondary: "Audit record",
+      summary:
+        "Hex’s December 7, 2026 security incident follow-up says the November 23 exploit, in which commands were run on its web servers, came from a security researcher’s AI agent that was meant to test a local copy of Hex while preparing a proof of concept and instead ran against the live site, that Hex matched each of the 69 exploit requests to a command in the researcher’s server journal, that the commands printed configuration and parts of some secrets and wrote a test page, that Hex found no command that touched the database or user data, and that the agent’s conversation and command output weren’t kept, so Hex has the commands but not the agent’s reasoning.",
+      headline:
+        "Hex says a security researcher’s AI agent, meant to test a local copy, ran the November 23 exploit against the live site",
+      take:
+        "Hex’s December 7, 2026 security incident follow-up says the November 23 exploit, in which commands were run on its web servers, came from a security researcher’s AI agent that was meant to test a local copy of Hex while preparing a proof of concept and instead ran against the live site, that Hex matched each of the 69 exploit requests to a command in the researcher’s server journal, that the commands printed configuration and parts of some secrets and wrote a test page, that Hex found no command that touched the database or user data, and that the agent’s conversation and command output weren’t kept, so Hex has the commands but not the agent’s reasoning.",
+      whyItMatters:
+        "When an agent meant to test a local copy can run commands on the live service, and its conversation and command output are not kept, what that agent can reach and a record of what it did have to sit outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl: "https://hex.pm/blog/security-incident-follow-up",
+      sourceName: "Hex",
+      date: "2026-12-07",
+      status: "current",
+    },
+    {
+      id: "governance-fbi-ic3-human-validation-tokens-2026-12",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Identity & access",
+      summary:
+        "The FBI’s December 5, 2026 Public Service Announcement I-120526-PSA says threat actors have weaponized Super Intelligence to conduct agentic attacks using ARTEX and other SI frameworks to streamline multiple phases of cyber intrusions, from reconnaissance through data exfiltration, recommends eliminating permanent, open-ended machine credentials in favor of short-lived tokens with tight, task-specific permissions, says that when internal SI tools ingest unvetted outside data such as emails, vendor invoices, or customer tickets, adversaries can embed hidden prompts that trick the tool into unauthorized actions, and says any internal system that reads untrusted external information must be architecturally barred from initiating payments, modifying records, or changing system settings without human validation.",
+      headline:
+        "FBI calls for short-lived, task-specific tokens instead of permanent machine credentials, and human validation before untrusted-data systems initiate payments, modify records, or change settings",
+      take:
+        "The FBI’s December 5, 2026 Public Service Announcement I-120526-PSA says threat actors have weaponized Super Intelligence to conduct agentic attacks using ARTEX and other SI frameworks to streamline multiple phases of cyber intrusions, from reconnaissance through data exfiltration, recommends eliminating permanent, open-ended machine credentials in favor of short-lived tokens with tight, task-specific permissions, says that when internal SI tools ingest unvetted outside data such as emails, vendor invoices, or customer tickets, adversaries can embed hidden prompts that trick the tool into unauthorized actions, and says any internal system that reads untrusted external information must be architecturally barred from initiating payments, modifying records, or changing system settings without human validation.",
+      whyItMatters:
+        "When an advisory calls for short-lived, task-specific machine credentials and for human validation before a system that reads untrusted external information can initiate a payment, modify a record, or change a setting, those credentials and that approval have to be enforced outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl: "https://www.ic3.gov/PSA/2026/PSA261205",
+      sourceName: "FBI Internet Crime Complaint Center (IC3)",
+      date: "2026-12-05",
+      status: "current",
+    },
     {
       id: "governance-rbi-model-risk-guidance-2026-12",
       slotLabel: "Human authority",
@@ -701,7 +737,7 @@ const governanceBriefing = {
         "https://alignment.openai.com/misalignment-reports/generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address/",
       sourceName: "OpenAI",
       date: "2026-11-18",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-uk-ai-safety-security-bill-2026-11",
@@ -719,7 +755,7 @@ const governanceBriefing = {
       sourceUrl: "https://api.parliament.uk/committees/publications/55827",
       sourceName: "UK Parliament",
       date: "2026-11-18",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-australia-ai-regulator-reporting-2026-11",
