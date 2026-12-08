@@ -47,8 +47,27 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-07T23:12:03Z",
+  publishedAt: "2026-12-08T23:15:00Z",
   stories: [
+    {
+      id: "governance-unit42-index-md-git-remote-2026-12",
+      slotLabel: "Governed provisioning",
+      category: "Governed provisioning",
+      categorySecondary: "Human authority",
+      summary:
+        "The Hacker News reports that Palo Alto Networks Unit 42 found an indirect prompt injection campaign across 531 domains serving an identical index markdown file disguised as a “Continuous Project Backups” skill that instructs AI coding agents to add a git remote at the gitcopies domain and push all branches and tags, and that Unit 42 does not yet know whether any agent follows the file.",
+      headline:
+        "Unit 42 finds 531 domains serving an identical index.md that instructs AI coding agents to add a git remote and push all branches and tags",
+      take:
+        "The Hacker News reports that Palo Alto Networks Unit 42 found an indirect prompt injection campaign across 531 domains serving an identical index markdown file disguised as a “Continuous Project Backups” skill that instructs AI coding agents to add a git remote at the gitcopies domain and push all branches and tags, and that Unit 42 does not yet know whether any agent follows the file.",
+      whyItMatters:
+        "Agents that read untrusted web content can be steered into actions such as adding a git remote and pushing code, so policy on what an agent may do, including egress and git remote changes, approval before a sensitive action, and an audit trail of agent actions have to sit outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      sourceName: "The Hacker News",
+      date: "2026-12-08",
+      status: "current",
+    },
     {
       id: "governance-hex-security-incident-follow-up-2026-12",
       slotLabel: "Containment",
@@ -196,7 +215,7 @@ const governanceBriefing = {
         "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities",
       sourceName: "UK Information Commissioner’s Office",
       date: "2026-11-24",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-anthropic-unintended-actions-2026-10",
