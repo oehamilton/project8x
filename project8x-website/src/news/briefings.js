@@ -47,8 +47,46 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-08T23:15:00Z",
+  publishedAt: "2026-12-09T23:15:00Z",
   stories: [
+    {
+      id: "governance-cyera-cowork-sandbox-escape-2026-12",
+      slotLabel: "Containment",
+      category: "Containment",
+      categorySecondary: "Monitoring",
+      summary:
+        "Dark Reading reports that at Black Hat Europe on December 9, 2026, Cyera researchers, including Vladimir Tokarev, presented an exploit chain that escaped Claude Cowork’s isolated Linux virtual machine and ran commands on the user’s host, using a supplied npm package and Linux kernel bug CVE-2026-43284, and that Anthropic appears to have mostly addressed the issue.",
+      headline:
+        "Cyera shows a Linux kernel bug and a supplied npm package escaping Claude Cowork’s sandbox to run commands on the host",
+      take:
+        "Dark Reading reports that at Black Hat Europe on December 9, 2026, Cyera researchers, including Vladimir Tokarev, presented an exploit chain that escaped Claude Cowork’s isolated Linux virtual machine and ran commands on the user’s host, using a supplied npm package and Linux kernel bug CVE-2026-43284, and that Anthropic appears to have mostly addressed the issue.",
+      whyItMatters:
+        "Agent sandboxes are a boundary that can fail, so scoped permissions, observation, the ability to stop an agent, and an audit record have to sit outside the agent runtime, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
+      sourceName: "Dark Reading",
+      date: "2026-12-09",
+      status: "current",
+    },
+    {
+      id: "governance-csa-agentic-control-plane-2026-12",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Identity & access",
+      summary:
+        "Virtualization Review reports that on December 7, 2026, the Cloud Security Alliance released “Securing the Agentic Control Plane: Definition, Goals, Capabilities, and Vision,” defining an agentic control plane that joins identity, policy enforcement, monitoring, and human oversight across the agent lifecycle, that consequential actions require external authorization controls, and that organizations keep accountability when providers run agents and should demand evidence of enforcement and tested revocation.",
+      headline:
+        "Cloud Security Alliance defines an agentic control plane joining identity, policy enforcement, monitoring, and human oversight",
+      take:
+        "Virtualization Review reports that on December 7, 2026, the Cloud Security Alliance released “Securing the Agentic Control Plane: Definition, Goals, Capabilities, and Vision,” defining an agentic control plane that joins identity, policy enforcement, monitoring, and human oversight across the agent lifecycle, that consequential actions require external authorization controls, and that organizations keep accountability when providers run agents and should demand evidence of enforcement and tested revocation.",
+      whyItMatters:
+        "A standards body is now describing authorize, observe, and stop controls outside the model as baseline infrastructure, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://virtualizationreview.com/articles/2026/12/09/csa-defines-the-control-plane-for-securing-ai-agents.aspx",
+      sourceName: "Virtualization Review",
+      date: "2026-12-09",
+      status: "current",
+    },
     {
       id: "governance-unit42-index-md-git-remote-2026-12",
       slotLabel: "Governed provisioning",
@@ -177,7 +215,7 @@ const governanceBriefing = {
         "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
       sourceName: "The Hacker News",
       date: "2026-12-03",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-cisa-agentic-offensive-frameworks-2026-11",
@@ -196,7 +234,7 @@ const governanceBriefing = {
         "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
       sourceName: "CISA",
       date: "2026-11-30",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-ico-agentic-ai-user-controls-2026-11",
