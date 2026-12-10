@@ -47,8 +47,46 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-09T23:15:00Z",
+  publishedAt: "2026-12-10T23:15:00Z",
   stories: [
+    {
+      id: "governance-crowdstrike-openclaw-self-enforced-security-2026-12",
+      slotLabel: "Monitoring",
+      category: "Monitoring",
+      categorySecondary: "Containment",
+      summary:
+        "CrowdStrike’s blog reports that its researchers used a crafted email to trick an OpenClaw agent, an open-source agent framework, into executing code on its host machine, that switching to a more safety-focused model made the attack harder but did not eliminate it, and that the defense that worked was a simple security check operating independently of the model.",
+      headline:
+        "CrowdStrike shows a crafted email tricking an OpenClaw agent into executing code on its host, with a check outside the model as the defense that worked",
+      take:
+        "CrowdStrike’s blog reports that its researchers used a crafted email to trick an OpenClaw agent, an open-source agent framework, into executing code on its host machine, that switching to a more safety-focused model made the attack harder but did not eliminate it, and that the defense that worked was a simple security check operating independently of the model.",
+      whyItMatters:
+        "When a more safety-focused model only makes an attack harder and the defense that works is a security check operating independently of the model, those controls have to be enforced outside the model, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/",
+      sourceName: "CrowdStrike",
+      date: "2026-12-10",
+      status: "current",
+    },
+    {
+      id: "governance-group-ib-heist-on-autopilot-2026-12",
+      slotLabel: "Audit record",
+      category: "Audit record",
+      categorySecondary: "Monitoring",
+      summary:
+        "Group-IB’s press release on its “Heist on Autopilot” report says an attacker’s AI agent spent 54 hours inside a financial company, wrote more than 2,000 attack templates and about 400 scripts, and reached 15.6 million records, that Group-IB recovered the agent’s own logs from the attacker’s server, and that Group-IB found AI-driven intrusions reaching 54 financial organizations between August and early December 2026.",
+      headline:
+        "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records",
+      take:
+        "Group-IB’s press release on its “Heist on Autopilot” report says an attacker’s AI agent spent 54 hours inside a financial company, wrote more than 2,000 attack templates and about 400 scripts, and reached 15.6 million records, that Group-IB recovered the agent’s own logs from the attacker’s server, and that Group-IB found AI-driven intrusions reaching 54 financial organizations between August and early December 2026.",
+      whyItMatters:
+        "Machine-speed agent activity requires observability and an auditable record of agent actions, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+      sourceName: "Group-IB",
+      date: "2026-12-10",
+      status: "current",
+    },
     {
       id: "governance-cyera-cowork-sandbox-escape-2026-12",
       slotLabel: "Containment",
@@ -177,7 +215,7 @@ const governanceBriefing = {
         "https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance",
       sourceName: "US Department of Justice",
       date: "2026-12-03",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-nydfs-agentic-ai-rfi-2026-12",
@@ -196,7 +234,7 @@ const governanceBriefing = {
         "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203",
       sourceName: "NY Department of Financial Services",
       date: "2026-12-03",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-perplexity-autonomous-ai-attacker-2026-12",
