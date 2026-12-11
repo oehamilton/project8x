@@ -47,8 +47,26 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-10T23:15:00Z",
+  publishedAt: "2026-12-11T23:20:00Z",
   stories: [
+    {
+      id: "governance-rbi-raai-agentic-oversight-2026-12-10",
+      slotLabel: "Targeted stop",
+      category: "Targeted stop",
+      categorySecondary: "Human authority",
+      summary:
+        "On December 10, 2026, the Reserve Bank of India issued voluntary, non-prescriptive guidance, the Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026 (RBI/2026-27/327), which includes a dedicated Agentic and Autonomous AI section defining AI agents as systems that plan, invoke tools or external systems, and execute tasks with limited or no human intervention, and calls for human oversight proportionate to risk, including monitoring with the ability to intervene or override, triggers for suspending or withdrawing a system that behaves unexpectedly, has a security incident, or a material control failure, and an AI inventory with records of material changes.",
+      headline:
+        "Reserve Bank of India asks financial firms for suspension and override controls over autonomous AI agents",
+      take:
+        "On December 10, 2026, the Reserve Bank of India issued voluntary, non-prescriptive guidance, the Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026 (RBI/2026-27/327), which includes a dedicated Agentic and Autonomous AI section defining AI agents as systems that plan, invoke tools or external systems, and execute tasks with limited or no human intervention, and calls for human oversight proportionate to risk, including monitoring with the ability to intervene or override, triggers for suspending or withdrawing a system that behaves unexpectedly, has a security incident, or a material control failure, and an AI inventory with records of material changes.",
+      whyItMatters:
+        "Financial regulators now expect firms to be able to inventory, monitor, and stop autonomous agents on demand, so the control and audit layers that make that possible have to sit outside the model, which is the layer Jurivane is built to provide.",
+      sourceUrl: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0",
+      sourceName: "Reserve Bank of India",
+      date: "2026-12-10",
+      status: "current",
+    },
     {
       id: "governance-crowdstrike-openclaw-self-enforced-security-2026-12",
       slotLabel: "Monitoring",
@@ -196,7 +214,7 @@ const governanceBriefing = {
       sourceUrl: "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113",
       sourceName: "Reserve Bank of India",
       date: "2026-12-03",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-doj-si-compliance-guidance-2026-12",
