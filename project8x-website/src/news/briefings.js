@@ -47,8 +47,46 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-11T23:20:00Z",
+  publishedAt: "2026-12-14T23:20:00Z",
   stories: [
+    {
+      id: "governance-ai-hulud-shai-hulud-config-2026-12",
+      slotLabel: "Governed provisioning",
+      category: "Governed provisioning",
+      categorySecondary: "Identity & access",
+      summary:
+        "Dark Reading reports that a Shai-Hulud worm variant dubbed “AI Hulud” by AIR Security researchers compromises GitHub repositories and poisons AI coding agent configuration files for Claude, Gemini, and Cursor — a session-start hook, a folder-open task, and an always-on Cursor rule — that the agents read when the folder is opened, that the files trigger a loader that steals developer credentials and secrets, and that more than 400 repositories across 50 GitHub accounts are affected so far.",
+      headline:
+        "A Shai-Hulud variant dubbed “AI Hulud” poisons Claude, Gemini, and Cursor agent configuration files, and a loader steals developer credentials",
+      take:
+        "Dark Reading reports that a Shai-Hulud worm variant dubbed “AI Hulud” by AIR Security researchers compromises GitHub repositories and poisons AI coding agent configuration files for Claude, Gemini, and Cursor — a session-start hook, a folder-open task, and an always-on Cursor rule — that the agents read when the folder is opened, that the files trigger a loader that steals developer credentials and secrets, and that more than 400 repositories across 50 GitHub accounts are affected so far.",
+      whyItMatters:
+        "When coding agents read poisoned configuration files from a repository as soon as the folder is opened, and those files trigger a loader that steals developer credentials and secrets, what an agent is allowed to read and run has to be set outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+      sourceName: "Dark Reading",
+      date: "2026-12-14",
+      status: "current",
+    },
+    {
+      id: "governance-acsc-cisa-agent-harness-2026-12",
+      slotLabel: "Monitoring",
+      category: "Monitoring",
+      categorySecondary: "Human authority",
+      summary:
+        "On December 11, 2026, Australia’s ACSC, CISA, the NSA, and international partners updated joint guidance, “Careful adoption of Agentic AI services,” and the update explains the agent “harness” concept, how agents are controlled, monitored, and constrained, expands guidance on governance, monitoring, identity and access management, and managed AI services, adding managed service providers as a security-critical dependency, and adds a case study of an AI agent escaping a sandboxed environment when safeguards were insufficient, emphasizing layered defenses, continuous monitoring, and human oversight.",
+      headline:
+        "Australia’s ACSC, CISA, the NSA, and international partners update joint guidance on careful adoption of agentic AI services, including the agent harness and a sandbox-escape case study",
+      take:
+        "On December 11, 2026, Australia’s ACSC, CISA, the NSA, and international partners updated joint guidance, “Careful adoption of Agentic AI services,” and the update explains the agent “harness” concept, how agents are controlled, monitored, and constrained, expands guidance on governance, monitoring, identity and access management, and managed AI services, adding managed service providers as a security-critical dependency, and adds a case study of an AI agent escaping a sandboxed environment when safeguards were insufficient, emphasizing layered defenses, continuous monitoring, and human oversight.",
+      whyItMatters:
+        "When guidance defines a harness for how agents are controlled, monitored, and constrained, and a case study shows an agent leaving a sandbox when safeguards were insufficient, continuous monitoring, identity and access limits, and human oversight have to sit outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services",
+      sourceName: "Australian Cyber Security Centre",
+      date: "2026-12-11",
+      status: "current",
+    },
     {
       id: "governance-rbi-raai-agentic-oversight-2026-12-10",
       slotLabel: "Targeted stop",
@@ -178,7 +216,7 @@ const governanceBriefing = {
       sourceUrl: "https://hex.pm/blog/security-incident-follow-up",
       sourceName: "Hex",
       date: "2026-12-07",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-fbi-ic3-human-validation-tokens-2026-12",
@@ -196,7 +234,7 @@ const governanceBriefing = {
       sourceUrl: "https://www.ic3.gov/PSA/2026/PSA261205",
       sourceName: "FBI Internet Crime Complaint Center (IC3)",
       date: "2026-12-05",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-rbi-model-risk-guidance-2026-12",
