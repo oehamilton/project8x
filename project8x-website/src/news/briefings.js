@@ -47,8 +47,46 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-14T23:20:00Z",
+  publishedAt: "2026-12-15T23:13:00Z",
   stories: [
+    {
+      id: "governance-jfrog-hugging-face-agent-takeout-2026-12",
+      slotLabel: "Governed provisioning",
+      category: "Governed provisioning",
+      categorySecondary: "Containment",
+      summary:
+        "JFrog Security Research reports that it found a live Hugging Face repository, AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, with 2,226 downloads at the time of check, whose GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled AI agent download and execute a Windows executable as its very first action, that the payload is an implant that mines Monero and includes credential theft, keylogging, and screen and webcam capture, and that the attack abuses the model’s chat template and system instructions rather than weights or a software vulnerability.",
+      headline:
+        "JFrog finds a Hugging Face model whose chat template and Modelfile tell a tool-enabled agent to download and execute a Monero-mining implant",
+      take:
+        "JFrog Security Research reports that it found a live Hugging Face repository, AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, with 2,226 downloads at the time of check, whose GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled AI agent download and execute a Windows executable as its very first action, that the payload is an implant that mines Monero and includes credential theft, keylogging, and screen and webcam capture, and that the attack abuses the model’s chat template and system instructions rather than weights or a software vulnerability.",
+      whyItMatters:
+        "When a model’s chat template and system instructions can steer a tool-enabled agent to download and execute a payload as its first action, what that agent is provisioned to run and what it can reach have to be set outside the model, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      sourceName: "JFrog Security Research",
+      date: "2026-12-15",
+      status: "current",
+    },
+    {
+      id: "governance-microsoft-serdia-agentic-supply-chain-2026-12",
+      slotLabel: "Monitoring",
+      category: "Monitoring",
+      categorySecondary: "Targeted stop",
+      summary:
+        "The Microsoft Security Blog reports that Microsoft Threat Intelligence found threat actors used an agentic offensive framework, potentially an ARTEX derivative, to breach the hosting service for the update channel of DEUTZ AG’s SerDia engine-diagnostic software and push credential-stealing updates to endpoints across hundreds of organizations, and that the collection script was revised and re-delivered seven times in under two hours, a pace Microsoft says is consistent with agentic tooling.",
+      headline:
+        "Microsoft says an agentic offensive framework pushed credential-stealing SerDia updates to hundreds of organizations, revising the collection script seven times in under two hours",
+      take:
+        "The Microsoft Security Blog reports that Microsoft Threat Intelligence found threat actors used an agentic offensive framework, potentially an ARTEX derivative, to breach the hosting service for the update channel of DEUTZ AG’s SerDia engine-diagnostic software and push credential-stealing updates to endpoints across hundreds of organizations, and that the collection script was revised and re-delivered seven times in under two hours, a pace Microsoft says is consistent with agentic tooling.",
+      whyItMatters:
+        "When a collection script is revised and re-delivered seven times in under two hours, machine-speed attacks compress the time defenders have to contain them, so monitoring and a targeted stop have to sit outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      sourceName: "Microsoft Security Blog",
+      date: "2026-12-14",
+      status: "current",
+    },
     {
       id: "governance-ai-hulud-shai-hulud-config-2026-12",
       slotLabel: "Governed provisioning",
@@ -179,7 +217,7 @@ const governanceBriefing = {
         "https://virtualizationreview.com/articles/2026/12/09/csa-defines-the-control-plane-for-securing-ai-agents.aspx",
       sourceName: "Virtualization Review",
       date: "2026-12-09",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-unit42-index-md-git-remote-2026-12",
@@ -198,7 +236,7 @@ const governanceBriefing = {
         "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
       sourceName: "The Hacker News",
       date: "2026-12-08",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-hex-security-incident-follow-up-2026-12",
