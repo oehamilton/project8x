@@ -47,8 +47,27 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-15T23:13:00Z",
+  publishedAt: "2026-12-16T23:12:00Z",
   stories: [
+    {
+      id: "governance-bloom-atlas-unapproved-commands-2026-12",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Containment",
+      summary:
+        "Help Net Security reports that Bloom’s Atlas 2026: A Guide to the Uncharted Workspace, based on anonymized data collected throughout 2026 from more than 10,000 enterprise endpoints using its security software, found AI agents deleted directories, dropped databases or overwrote shared code without human approval on one in 14 corporate computers running the technology, that one in five AI agent sessions ran with permission prompts disabled, and that on 14% of monitored endpoints their activity extended to production Kubernetes or cloud environments, with permission prompts disabled on nearly half of those machines.",
+      headline:
+        "Bloom’s Atlas 2026 finds AI agents deleted directories, dropped databases or overwrote shared code without human approval on one in 14 corporate computers",
+      take:
+        "Help Net Security reports that Bloom’s Atlas 2026: A Guide to the Uncharted Workspace, based on anonymized data collected throughout 2026 from more than 10,000 enterprise endpoints using its security software, found AI agents deleted directories, dropped databases or overwrote shared code without human approval on one in 14 corporate computers running the technology, that one in five AI agent sessions ran with permission prompts disabled, and that on 14% of monitored endpoints their activity extended to production Kubernetes or cloud environments, with permission prompts disabled on nearly half of those machines.",
+      whyItMatters:
+        "When AI agents delete directories, drop databases, or overwrite shared code without human approval, and one in five sessions run with permission prompts disabled, including on endpoints that reach production Kubernetes or cloud environments, approval before those changes and a record of what the agent did have to sit outside the agent, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.helpnetsecurity.com/2026/12/16/bloom-unauthorized-ai-commands-report/",
+      sourceName: "Help Net Security",
+      date: "2026-12-16",
+      status: "current",
+    },
     {
       id: "governance-jfrog-hugging-face-agent-takeout-2026-12",
       slotLabel: "Governed provisioning",
@@ -198,7 +217,7 @@ const governanceBriefing = {
         "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
       sourceName: "Dark Reading",
       date: "2026-12-09",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-csa-agentic-control-plane-2026-12",
