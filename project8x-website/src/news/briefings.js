@@ -47,8 +47,27 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-17T23:15:00Z",
+  publishedAt: "2026-12-18T23:15:00Z",
   stories: [
+    {
+      id: "governance-litellm-proxy-content-type-bypass-2026-12",
+      slotLabel: "Identity & access",
+      category: "Identity & access",
+      categorySecondary: "Containment",
+      summary:
+        "On December 18, 2026, the LiteLLM security advisory reported a Critical proxy flaw (CVSS 9.9, no CVE assigned) in the LiteLLM proxy, patched in 1.108.33, 1.112.9, 1.113.7, and 1.114.1, in which authentication and route handlers parsed mixed-case form Content-Type headers differently—authentication read the request body as empty while the route handler parsed it as JSON—allowing any caller with a valid virtual key, even one limited to a single model, to bypass request-body restrictions, redirect provider requests to leak configured provider API keys or reach internal hosts, and read proxy environment variables including the master key, database URL, and cloud credentials for full admin access.",
+      headline:
+        "LiteLLM patches critical CVSS 9.9 proxy flaw letting any scoped virtual key bypass checks and read master and provider credentials",
+      take:
+        "On December 18, 2026, the LiteLLM security advisory reported a Critical proxy flaw (CVSS 9.9, no CVE assigned) in the LiteLLM proxy, patched in 1.108.33, 1.112.9, 1.113.7, and 1.114.1, in which authentication and route handlers parsed mixed-case form Content-Type headers differently—authentication read the request body as empty while the route handler parsed it as JSON—allowing any caller with a valid virtual key, even one limited to a single model, to bypass request-body restrictions, redirect provider requests to leak configured provider API keys or reach internal hosts, and read proxy environment variables including the master key, database URL, and cloud credentials for full admin access.",
+      whyItMatters:
+        "When shared model proxies let a single low-privilege key bypass request checks and read master credentials or reach internal hosts, tenant isolation, scoped credentials, and policy enforcement outside the model layer become critical, which is the control plane Jurivane is built to provide.",
+      sourceUrl:
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+      sourceName: "LiteLLM Security Advisory (GitHub)",
+      date: "2026-12-18",
+      status: "current",
+    },
     {
       id: "governance-aws-openai-sandbox-containment-2026-12",
       slotLabel: "Containment",
@@ -197,7 +216,7 @@ const governanceBriefing = {
       sourceUrl: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0",
       sourceName: "Reserve Bank of India",
       date: "2026-12-10",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-crowdstrike-openclaw-self-enforced-security-2026-12",

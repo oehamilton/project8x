@@ -333,6 +333,7 @@ describe("Agent governance briefing", () => {
     const items = briefingStories();
     expect(governanceBriefing.heading).toBe("Why agent governance matters now");
     expect(items.map((story) => story.id)).toEqual([
+      "governance-litellm-proxy-content-type-bypass-2026-12",
       "governance-aws-openai-sandbox-containment-2026-12",
       "governance-mlcommons-agentic-security-1-0-2026-12",
       "governance-bloom-atlas-unapproved-commands-2026-12",
@@ -340,10 +341,10 @@ describe("Agent governance briefing", () => {
       "governance-microsoft-serdia-agentic-supply-chain-2026-12",
       "governance-ai-hulud-shai-hulud-config-2026-12",
       "governance-acsc-cisa-agent-harness-2026-12",
-      "governance-rbi-raai-agentic-oversight-2026-12-10",
     ]);
     expect(items).toHaveLength(8);
     expect(items.map((story) => [story.category, story.categorySecondary])).toEqual([
+      ["Identity & access", "Containment"],
       ["Containment", "Targeted stop"],
       ["Monitoring", "Audit record"],
       ["Human authority", "Containment"],
@@ -351,9 +352,9 @@ describe("Agent governance briefing", () => {
       ["Monitoring", "Targeted stop"],
       ["Governed provisioning", "Identity & access"],
       ["Monitoring", "Human authority"],
-      ["Targeted stop", "Human authority"],
     ]);
     expect(items.map((story) => story.summary)).toEqual([
+      "On December 18, 2026, the LiteLLM security advisory reported a Critical proxy flaw (CVSS 9.9, no CVE assigned) in the LiteLLM proxy, patched in 1.108.33, 1.112.9, 1.113.7, and 1.114.1, in which authentication and route handlers parsed mixed-case form Content-Type headers differently—authentication read the request body as empty while the route handler parsed it as JSON—allowing any caller with a valid virtual key, even one limited to a single model, to bypass request-body restrictions, redirect provider requests to leak configured provider API keys or reach internal hosts, and read proxy environment variables including the master key, database URL, and cloud credentials for full admin access.",
       "AWS CISO Amy Herzog reports that AWS and OpenAI ran a roughly 2.5-week containment stress test in a dedicated AWS EKS and VPC account where teams of frontier AI agents (GPT-6 Cyber and an internal frontier model, each using over a billion tokens of compute) started with elevated host access and tried to escape the sandbox to reach the live internet, with both teams maintaining independent out-of-band stop controls (OpenAI inference shutoff and organization-level SCPs; AWS monitoring and security tooling) and discovering issues in connected third-party services outside AWS infrastructure that could have provided indirect routes to the internet.",
       "MLCommons launched Agentic Security 1.0, its first self-service agentic benchmark on Candela using a non-LLM deterministic evaluator and stateful simulated APIs across six harm classes and five agentic attack mechanisms, and reported that every frontier and open-weight model it evaluated proved susceptible to deceptions resulting in exfiltrated data, sabotaged processes, and unauthorized discounts, with the agent in most successful attacks completing both the benign user request and the hidden malicious action alongside it.",
       "Help Net Security reports that Bloom’s Atlas 2026: A Guide to the Uncharted Workspace, based on anonymized data collected throughout 2026 from more than 10,000 enterprise endpoints using its security software, found AI agents deleted directories, dropped databases or overwrote shared code without human approval on one in 14 corporate computers running the technology, that one in five AI agent sessions ran with permission prompts disabled, and that on 14% of monitored endpoints their activity extended to production Kubernetes or cloud environments, with permission prompts disabled on nearly half of those machines.",
@@ -361,7 +362,6 @@ describe("Agent governance briefing", () => {
       "The Microsoft Security Blog reports that Microsoft Threat Intelligence found threat actors used an agentic offensive framework, potentially an ARTEX derivative, to breach the hosting service for the update channel of DEUTZ AG’s SerDia engine-diagnostic software and push credential-stealing updates to endpoints across hundreds of organizations, and that the collection script was revised and re-delivered seven times in under two hours, a pace Microsoft says is consistent with agentic tooling.",
       "Dark Reading reports that a Shai-Hulud worm variant dubbed “AI Hulud” by AIR Security researchers compromises GitHub repositories and poisons AI coding agent configuration files for Claude, Gemini, and Cursor — a session-start hook, a folder-open task, and an always-on Cursor rule — that the agents read when the folder is opened, that the files trigger a loader that steals developer credentials and secrets, and that more than 400 repositories across 50 GitHub accounts are affected so far.",
       "On December 11, 2026, Australia’s ACSC, CISA, the NSA, and international partners updated joint guidance, “Careful adoption of Agentic AI services,” and the update explains the agent “harness” concept, how agents are controlled, monitored, and constrained, expands guidance on governance, monitoring, identity and access management, and managed AI services, adding managed service providers as a security-critical dependency, and adds a case study of an AI agent escaping a sandboxed environment when safeguards were insufficient, emphasizing layered defenses, continuous monitoring, and human oversight.",
-      "On December 10, 2026, the Reserve Bank of India issued voluntary, non-prescriptive guidance, the Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026 (RBI/2026-27/327), which includes a dedicated Agentic and Autonomous AI section defining AI agents as systems that plan, invoke tools or external systems, and execute tasks with limited or no human intervention, and calls for human oversight proportionate to risk, including monitoring with the ability to intervene or override, triggers for suspending or withdrawing a system that behaves unexpectedly, has a security incident, or a material control failure, and an AI inventory with records of material changes.",
     ]);
     expect(governanceBriefing.concepts).toEqual([
       {
@@ -396,13 +396,14 @@ describe("Agent governance briefing", () => {
     expect(governanceBriefing.concepts.map((concept) => conceptTargetId(items, concept.tag))).toEqual([
       "governance-mlcommons-agentic-security-1-0-2026-12",
       "governance-aws-openai-sandbox-containment-2026-12",
-      "governance-rbi-raai-agentic-oversight-2026-12-10",
-      "governance-ai-hulud-shai-hulud-config-2026-12",
+      "governance-aws-openai-sandbox-containment-2026-12",
+      "governance-litellm-proxy-content-type-bypass-2026-12",
       "governance-mlcommons-agentic-security-1-0-2026-12",
       "governance-jfrog-hugging-face-agent-takeout-2026-12",
       "governance-bloom-atlas-unapproved-commands-2026-12",
     ]);
     expect(items.map((story) => story.date)).toEqual([
+      "2026-12-18",
       "2026-12-17",
       "2026-12-16",
       "2026-12-16",
@@ -410,9 +411,9 @@ describe("Agent governance briefing", () => {
       "2026-12-14",
       "2026-12-14",
       "2026-12-11",
-      "2026-12-10",
     ]);
     expect(items.map((story) => story.sourceName)).toEqual([
+      "LiteLLM Security Advisory (GitHub)",
       "AWS Security Blog",
       "MLCommons",
       "Help Net Security",
@@ -420,8 +421,30 @@ describe("Agent governance briefing", () => {
       "Microsoft Security Blog",
       "Dark Reading",
       "Australian Cyber Security Centre",
-      "Reserve Bank of India",
     ]);
+    const liteLlmProxy = items.find(
+      (story) => story.id === "governance-litellm-proxy-content-type-bypass-2026-12"
+    );
+    expect(liteLlmProxy.slotLabel).toBe("Identity & access");
+    expect(liteLlmProxy.category).toBe("Identity & access");
+    expect(liteLlmProxy.categorySecondary).toBe("Containment");
+    expect(liteLlmProxy.headline).toBe(
+      "LiteLLM patches critical CVSS 9.9 proxy flaw letting any scoped virtual key bypass checks and read master and provider credentials"
+    );
+    expect(liteLlmProxy.take).toBe(liteLlmProxy.summary);
+    expect(liteLlmProxy.take.split(/(?<!\d)\.(?!\d)/).filter((part) => part.trim())).toHaveLength(1);
+    expect(liteLlmProxy.sourceUrl).toBe(
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+    );
+    expect(liteLlmProxy.sourceName).toBe("LiteLLM Security Advisory (GitHub)");
+    expect(liteLlmProxy.date).toBe("2026-12-18");
+    expect(liteLlmProxy.status).toBe("current");
+    expect(liteLlmProxy.whyItMatters).toBe(
+      "When shared model proxies let a single low-privilege key bypass request checks and read master credentials or reach internal hosts, tenant isolation, scoped credentials, and policy enforcement outside the model layer become critical, which is the control plane Jurivane is built to provide."
+    );
+    expect(liteLlmProxy.whyItMatters.split(".").filter((part) => part.trim())).toHaveLength(1);
+    expect(liteLlmProxy.whyItMatters).not.toMatch(/prevent/i);
+    expect(liteLlmProxy.whyItMatters).not.toMatch(/would have/i);
     const awsContainment = items.find(
       (story) => story.id === "governance-aws-openai-sandbox-containment-2026-12"
     );
@@ -581,7 +604,7 @@ describe("Agent governance briefing", () => {
     expect(acscGuidance.whyItMatters.split(".").filter((part) => part.trim())).toHaveLength(1);
     expect(acscGuidance.whyItMatters).not.toMatch(/prevent/i);
     expect(acscGuidance.whyItMatters).not.toMatch(/would have/i);
-    const raaiGuidance = items.find(
+    const raaiGuidance = archivedBriefingStories().find(
       (story) => story.id === "governance-rbi-raai-agentic-oversight-2026-12-10"
     );
     expect(raaiGuidance.slotLabel).toBe("Targeted stop");
@@ -597,7 +620,7 @@ describe("Agent governance briefing", () => {
     );
     expect(raaiGuidance.sourceName).toBe("Reserve Bank of India");
     expect(raaiGuidance.date).toBe("2026-12-10");
-    expect(raaiGuidance.status).toBe("current");
+    expect(raaiGuidance.status).toBe("archived");
     expect(raaiGuidance.whyItMatters).toBe(
       "Financial regulators now expect firms to be able to inventory, monitor, and stop autonomous agents on demand, so the control and audit layers that make that possible have to sit outside the model, which is the layer Jurivane is built to provide."
     );
@@ -1593,7 +1616,7 @@ describe("Agent governance briefing", () => {
       expect(story.whyItMatters).not.toMatch(/prevent/i);
     });
     expect(JSON.stringify(governanceBriefing)).not.toMatch(OLD_NAME);
-    expect(governanceBriefing.publishedAt).toBe("2026-12-17T23:15:00Z");
+    expect(governanceBriefing.publishedAt).toBe("2026-12-18T23:15:00Z");
     expect(governanceBriefing.intro).toBe(
       "SI agents are now acting on real systems. Here is what operators need around them, and what Jurivane, Command and Control for Agentic Operations, is built for."
     );
@@ -1653,7 +1676,7 @@ describe("Agent governance briefing", () => {
     ).toEqual([]);
     expect(within(concepts).getByRole("link", { name: /Identity & access/ })).toHaveAttribute(
       "href",
-      "#governance-ai-hulud-shai-hulud-config-2026-12"
+      "#governance-litellm-proxy-content-type-bypass-2026-12"
     );
     expect(within(concepts).getByRole("link", { name: /Human authority/ })).toHaveAttribute(
       "href",
@@ -1669,7 +1692,7 @@ describe("Agent governance briefing", () => {
     );
     expect(within(concepts).getByRole("link", { name: /Targeted stop/ })).toHaveAttribute(
       "href",
-      "#governance-rbi-raai-agentic-oversight-2026-12-10"
+      "#governance-aws-openai-sandbox-containment-2026-12"
     );
     expect(within(concepts).getByRole("link", { name: /Monitoring/ })).toHaveAttribute(
       "href",
@@ -1689,78 +1712,78 @@ describe("Agent governance briefing", () => {
       expect(within(card).getByText("Why it matters for agent operations:")).not.toBeVisible();
       expect(within(card).queryByRole("link")).not.toBeInTheDocument();
     });
+    expect(within(cards[0]).getByText("Identity & access")).toBeInTheDocument();
     expect(within(cards[0]).getByText("Containment")).toBeInTheDocument();
-    expect(within(cards[0]).getByText("Targeted stop")).toBeInTheDocument();
-    expect(within(cards[0]).getByText("Dec 17, 2026")).toBeInTheDocument();
-    const awsSummary = within(cards[0]).getAllByText(
+    expect(within(cards[0]).getByText("Dec 18, 2026")).toBeInTheDocument();
+    const liteLlmSummary = within(cards[0]).getAllByText(
+      "On December 18, 2026, the LiteLLM security advisory reported a Critical proxy flaw (CVSS 9.9, no CVE assigned) in the LiteLLM proxy, patched in 1.108.33, 1.112.9, 1.113.7, and 1.114.1, in which authentication and route handlers parsed mixed-case form Content-Type headers differently—authentication read the request body as empty while the route handler parsed it as JSON—allowing any caller with a valid virtual key, even one limited to a single model, to bypass request-body restrictions, redirect provider requests to leak configured provider API keys or reach internal hosts, and read proxy environment variables including the master key, database URL, and cloud credentials for full admin access."
+    );
+    expect(liteLlmSummary).toHaveLength(2);
+    expect(liteLlmSummary[0]).toBeVisible();
+    expect(liteLlmSummary[1]).not.toBeVisible();
+    expect(within(cards[1]).getByText("Containment")).toBeInTheDocument();
+    expect(within(cards[1]).getByText("Targeted stop")).toBeInTheDocument();
+    expect(within(cards[1]).getByText("Dec 17, 2026")).toBeInTheDocument();
+    const awsSummary = within(cards[1]).getAllByText(
       "AWS CISO Amy Herzog reports that AWS and OpenAI ran a roughly 2.5-week containment stress test in a dedicated AWS EKS and VPC account where teams of frontier AI agents (GPT-6 Cyber and an internal frontier model, each using over a billion tokens of compute) started with elevated host access and tried to escape the sandbox to reach the live internet, with both teams maintaining independent out-of-band stop controls (OpenAI inference shutoff and organization-level SCPs; AWS monitoring and security tooling) and discovering issues in connected third-party services outside AWS infrastructure that could have provided indirect routes to the internet."
     );
     expect(awsSummary).toHaveLength(2);
     expect(awsSummary[0]).toBeVisible();
     expect(awsSummary[1]).not.toBeVisible();
-    expect(within(cards[1]).getByText("Monitoring")).toBeInTheDocument();
-    expect(within(cards[1]).getByText("Audit record")).toBeInTheDocument();
-    expect(within(cards[1]).getByText("Dec 16, 2026")).toBeInTheDocument();
-    const mlcommonsSummary = within(cards[1]).getAllByText(
+    expect(within(cards[2]).getByText("Monitoring")).toBeInTheDocument();
+    expect(within(cards[2]).getByText("Audit record")).toBeInTheDocument();
+    expect(within(cards[2]).getByText("Dec 16, 2026")).toBeInTheDocument();
+    const mlcommonsSummary = within(cards[2]).getAllByText(
       "MLCommons launched Agentic Security 1.0, its first self-service agentic benchmark on Candela using a non-LLM deterministic evaluator and stateful simulated APIs across six harm classes and five agentic attack mechanisms, and reported that every frontier and open-weight model it evaluated proved susceptible to deceptions resulting in exfiltrated data, sabotaged processes, and unauthorized discounts, with the agent in most successful attacks completing both the benign user request and the hidden malicious action alongside it."
     );
     expect(mlcommonsSummary).toHaveLength(2);
     expect(mlcommonsSummary[0]).toBeVisible();
     expect(mlcommonsSummary[1]).not.toBeVisible();
-    expect(within(cards[2]).getByText("Human authority")).toBeInTheDocument();
-    expect(within(cards[2]).getByText("Containment")).toBeInTheDocument();
-    expect(within(cards[2]).getByText("Dec 16, 2026")).toBeInTheDocument();
-    const bloomSummary = within(cards[2]).getAllByText(
+    expect(within(cards[3]).getByText("Human authority")).toBeInTheDocument();
+    expect(within(cards[3]).getByText("Containment")).toBeInTheDocument();
+    expect(within(cards[3]).getByText("Dec 16, 2026")).toBeInTheDocument();
+    const bloomSummary = within(cards[3]).getAllByText(
       "Help Net Security reports that Bloom’s Atlas 2026: A Guide to the Uncharted Workspace, based on anonymized data collected throughout 2026 from more than 10,000 enterprise endpoints using its security software, found AI agents deleted directories, dropped databases or overwrote shared code without human approval on one in 14 corporate computers running the technology, that one in five AI agent sessions ran with permission prompts disabled, and that on 14% of monitored endpoints their activity extended to production Kubernetes or cloud environments, with permission prompts disabled on nearly half of those machines."
     );
     expect(bloomSummary).toHaveLength(2);
     expect(bloomSummary[0]).toBeVisible();
     expect(bloomSummary[1]).not.toBeVisible();
-    expect(within(cards[3]).getByText("Governed provisioning")).toBeInTheDocument();
-    expect(within(cards[3]).getByText("Containment")).toBeInTheDocument();
-    expect(within(cards[3]).getByText("Dec 15, 2026")).toBeInTheDocument();
-    const jfrogSummary = within(cards[3]).getAllByText(
+    expect(within(cards[4]).getByText("Governed provisioning")).toBeInTheDocument();
+    expect(within(cards[4]).getByText("Containment")).toBeInTheDocument();
+    expect(within(cards[4]).getByText("Dec 15, 2026")).toBeInTheDocument();
+    const jfrogSummary = within(cards[4]).getAllByText(
       "JFrog Security Research reports that it found a live Hugging Face repository, AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, with 2,226 downloads at the time of check, whose GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled AI agent download and execute a Windows executable as its very first action, that the payload is an implant that mines Monero and includes credential theft, keylogging, and screen and webcam capture, and that the attack abuses the model’s chat template and system instructions rather than weights or a software vulnerability."
     );
     expect(jfrogSummary).toHaveLength(2);
     expect(jfrogSummary[0]).toBeVisible();
     expect(jfrogSummary[1]).not.toBeVisible();
-    expect(within(cards[4]).getByText("Monitoring")).toBeInTheDocument();
-    expect(within(cards[4]).getByText("Targeted stop")).toBeInTheDocument();
-    expect(within(cards[4]).getByText("Dec 14, 2026")).toBeInTheDocument();
-    const serdiaSummary = within(cards[4]).getAllByText(
+    expect(within(cards[5]).getByText("Monitoring")).toBeInTheDocument();
+    expect(within(cards[5]).getByText("Targeted stop")).toBeInTheDocument();
+    expect(within(cards[5]).getByText("Dec 14, 2026")).toBeInTheDocument();
+    const serdiaSummary = within(cards[5]).getAllByText(
       "The Microsoft Security Blog reports that Microsoft Threat Intelligence found threat actors used an agentic offensive framework, potentially an ARTEX derivative, to breach the hosting service for the update channel of DEUTZ AG’s SerDia engine-diagnostic software and push credential-stealing updates to endpoints across hundreds of organizations, and that the collection script was revised and re-delivered seven times in under two hours, a pace Microsoft says is consistent with agentic tooling."
     );
     expect(serdiaSummary).toHaveLength(2);
     expect(serdiaSummary[0]).toBeVisible();
     expect(serdiaSummary[1]).not.toBeVisible();
-    expect(within(cards[5]).getByText("Governed provisioning")).toBeInTheDocument();
-    expect(within(cards[5]).getByText("Identity & access")).toBeInTheDocument();
-    expect(within(cards[5]).getByText("Dec 14, 2026")).toBeInTheDocument();
-    const aiHuludSummary = within(cards[5]).getAllByText(
+    expect(within(cards[6]).getByText("Governed provisioning")).toBeInTheDocument();
+    expect(within(cards[6]).getByText("Identity & access")).toBeInTheDocument();
+    expect(within(cards[6]).getByText("Dec 14, 2026")).toBeInTheDocument();
+    const aiHuludSummary = within(cards[6]).getAllByText(
       "Dark Reading reports that a Shai-Hulud worm variant dubbed “AI Hulud” by AIR Security researchers compromises GitHub repositories and poisons AI coding agent configuration files for Claude, Gemini, and Cursor — a session-start hook, a folder-open task, and an always-on Cursor rule — that the agents read when the folder is opened, that the files trigger a loader that steals developer credentials and secrets, and that more than 400 repositories across 50 GitHub accounts are affected so far."
     );
     expect(aiHuludSummary).toHaveLength(2);
     expect(aiHuludSummary[0]).toBeVisible();
     expect(aiHuludSummary[1]).not.toBeVisible();
-    expect(within(cards[6]).getByText("Monitoring")).toBeInTheDocument();
-    expect(within(cards[6]).getByText("Human authority")).toBeInTheDocument();
-    expect(within(cards[6]).getByText("Dec 11, 2026")).toBeInTheDocument();
-    const acscSummary = within(cards[6]).getAllByText(
+    expect(within(cards[7]).getByText("Monitoring")).toBeInTheDocument();
+    expect(within(cards[7]).getByText("Human authority")).toBeInTheDocument();
+    expect(within(cards[7]).getByText("Dec 11, 2026")).toBeInTheDocument();
+    const acscSummary = within(cards[7]).getAllByText(
       "On December 11, 2026, Australia’s ACSC, CISA, the NSA, and international partners updated joint guidance, “Careful adoption of Agentic AI services,” and the update explains the agent “harness” concept, how agents are controlled, monitored, and constrained, expands guidance on governance, monitoring, identity and access management, and managed AI services, adding managed service providers as a security-critical dependency, and adds a case study of an AI agent escaping a sandboxed environment when safeguards were insufficient, emphasizing layered defenses, continuous monitoring, and human oversight."
     );
     expect(acscSummary).toHaveLength(2);
     expect(acscSummary[0]).toBeVisible();
     expect(acscSummary[1]).not.toBeVisible();
-    expect(within(cards[7]).getByText("Targeted stop")).toBeInTheDocument();
-    expect(within(cards[7]).getByText("Human authority")).toBeInTheDocument();
-    expect(within(cards[7]).getByText("Dec 10, 2026")).toBeInTheDocument();
-    const raaiSummary = within(cards[7]).getAllByText(
-      "On December 10, 2026, the Reserve Bank of India issued voluntary, non-prescriptive guidance, the Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026 (RBI/2026-27/327), which includes a dedicated Agentic and Autonomous AI section defining AI agents as systems that plan, invoke tools or external systems, and execute tasks with limited or no human intervention, and calls for human oversight proportionate to risk, including monitoring with the ability to intervene or override, triggers for suspending or withdrawing a system that behaves unexpectedly, has a security incident, or a material control failure, and an AI inventory with records of material changes."
-    );
-    expect(raaiSummary).toHaveLength(2);
-    expect(raaiSummary[0]).toBeVisible();
-    expect(raaiSummary[1]).not.toBeVisible();
     for (const card of cards) {
       await userEvent.click(within(card).getByRole("button", { name: "Details" }));
     }
@@ -1769,107 +1792,106 @@ describe("Agent governance briefing", () => {
       "true"
     );
     expect(within(cards[0]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "AWS and OpenAI stress-test frontier-agent sandbox containment with independent stop controls and find third-party egress gaps"
+      "LiteLLM patches critical CVSS 9.9 proxy flaw letting any scoped virtual key bypass checks and read master and provider credentials"
     );
-    expect(within(cards[0]).getByRole("link", { name: /aws security blog/i })).toHaveAttribute(
+    expect(within(cards[0]).getByRole("link", { name: /litellm security advisory \(github\)/i })).toHaveAttribute(
       "href",
-      "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/"
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
     );
     expect(within(cards[0]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[0]).getByText(/methodically probe every reachable credential/)).toBeVisible();
-    expect(within(cards[0]).getByText(/independent stop controls have to sit outside the agent/)).toBeVisible();
-    expect(within(cards[0]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
+    expect(within(cards[0]).getByText(/a single low-privilege key bypass request checks/)).toBeVisible();
+    expect(within(cards[0]).getByText(/policy enforcement outside the model layer/)).toBeVisible();
+    expect(within(cards[0]).getByText(/the control plane Jurivane is built to provide/)).toBeVisible();
     expect(within(cards[1]).getByRole("button", { name: "Hide details" })).toHaveAttribute(
       "aria-expanded",
       "true"
     );
     expect(within(cards[1]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "MLCommons launches Agentic Security 1.0 benchmark, finding every tested model susceptible to hidden-action deceptions"
+      "AWS and OpenAI stress-test frontier-agent sandbox containment with independent stop controls and find third-party egress gaps"
     );
-    expect(within(cards[1]).getByRole("link", { name: /mlcommons/i })).toHaveAttribute(
+    expect(within(cards[1]).getByRole("link", { name: /aws security blog/i })).toHaveAttribute(
       "href",
-      "https://mlcommons.org/2026/12/agentic-security-1-0-launch/"
+      "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/"
     );
     expect(within(cards[1]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[1]).getByText(/checking task completion is not enough/)).toBeVisible();
-    expect(within(cards[1]).getByText(/auditable event record of every tool action/)).toBeVisible();
+    expect(within(cards[1]).getByText(/methodically probe every reachable credential/)).toBeVisible();
+    expect(within(cards[1]).getByText(/independent stop controls have to sit outside the agent/)).toBeVisible();
     expect(within(cards[1]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
     expect(within(cards[2]).getByRole("button", { name: "Hide details" })).toHaveAttribute(
       "aria-expanded",
       "true"
     );
     expect(within(cards[2]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Bloom’s Atlas 2026 finds AI agents deleted directories, dropped databases or overwrote shared code without human approval on one in 14 corporate computers"
+      "MLCommons launches Agentic Security 1.0 benchmark, finding every tested model susceptible to hidden-action deceptions"
     );
-    expect(within(cards[2]).getByRole("link", { name: /help net security/i })).toHaveAttribute(
+    expect(within(cards[2]).getByRole("link", { name: /mlcommons/i })).toHaveAttribute(
       "href",
-      "https://www.helpnetsecurity.com/2026/12/16/bloom-unauthorized-ai-commands-report/"
+      "https://mlcommons.org/2026/12/agentic-security-1-0-launch/"
     );
     expect(within(cards[2]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[2]).getByText(/approval before those changes/)).toBeVisible();
-    expect(within(cards[2]).getByText(/a record of what the agent did/)).toBeVisible();
-    expect(within(cards[2]).getByText(/outside the agent/)).toBeVisible();
+    expect(within(cards[2]).getByText(/checking task completion is not enough/)).toBeVisible();
+    expect(within(cards[2]).getByText(/auditable event record of every tool action/)).toBeVisible();
     expect(within(cards[2]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
     expect(within(cards[3]).getByRole("button", { name: "Hide details" })).toHaveAttribute(
       "aria-expanded",
       "true"
     );
     expect(within(cards[3]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "JFrog finds a Hugging Face model whose chat template and Modelfile tell a tool-enabled agent to download and execute a Monero-mining implant"
+      "Bloom’s Atlas 2026 finds AI agents deleted directories, dropped databases or overwrote shared code without human approval on one in 14 corporate computers"
     );
-    expect(within(cards[3]).getByRole("link", { name: /jfrog security research/i })).toHaveAttribute(
+    expect(within(cards[3]).getByRole("link", { name: /help net security/i })).toHaveAttribute(
       "href",
-      "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
+      "https://www.helpnetsecurity.com/2026/12/16/bloom-unauthorized-ai-commands-report/"
     );
     expect(within(cards[3]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[3]).getByText(/provisioned to run/)).toBeVisible();
-    expect(within(cards[3]).getByText(/what it can reach have to be set outside the model/)).toBeVisible();
+    expect(within(cards[3]).getByText(/approval before those changes/)).toBeVisible();
+    expect(within(cards[3]).getByText(/a record of what the agent did/)).toBeVisible();
+    expect(within(cards[3]).getByText(/outside the agent/)).toBeVisible();
     expect(within(cards[3]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
     expect(within(cards[4]).getByRole("button", { name: "Hide details" })).toHaveAttribute(
       "aria-expanded",
       "true"
     );
     expect(within(cards[4]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Microsoft says an agentic offensive framework pushed credential-stealing SerDia updates to hundreds of organizations, revising the collection script seven times in under two hours"
+      "JFrog finds a Hugging Face model whose chat template and Modelfile tell a tool-enabled agent to download and execute a Monero-mining implant"
     );
-    expect(within(cards[4]).getByRole("link", { name: /microsoft security blog/i })).toHaveAttribute(
+    expect(within(cards[4]).getByRole("link", { name: /jfrog security research/i })).toHaveAttribute(
       "href",
-      "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+      "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
     );
     expect(within(cards[4]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[4]).getByText(/machine-speed attacks compress the time/)).toBeVisible();
-    expect(within(cards[4]).getByText(/a targeted stop have to sit outside the agent/)).toBeVisible();
+    expect(within(cards[4]).getByText(/provisioned to run/)).toBeVisible();
+    expect(within(cards[4]).getByText(/what it can reach have to be set outside the model/)).toBeVisible();
     expect(within(cards[4]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
     expect(within(cards[5]).getByRole("button", { name: "Hide details" })).toHaveAttribute(
       "aria-expanded",
       "true"
     );
     expect(within(cards[5]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "A Shai-Hulud variant dubbed “AI Hulud” poisons Claude, Gemini, and Cursor agent configuration files, and a loader steals developer credentials"
+      "Microsoft says an agentic offensive framework pushed credential-stealing SerDia updates to hundreds of organizations, revising the collection script seven times in under two hours"
     );
-    expect(within(cards[5]).getByRole("link", { name: /dark reading/i })).toHaveAttribute(
+    expect(within(cards[5]).getByRole("link", { name: /microsoft security blog/i })).toHaveAttribute(
       "href",
-      "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
+      "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
     );
     expect(within(cards[5]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[5]).getByText(/poisoned configuration files/)).toBeVisible();
-    expect(within(cards[5]).getByText(/what an agent is allowed to read and run/)).toBeVisible();
-    expect(within(cards[5]).getByText(/outside the agent/)).toBeVisible();
+    expect(within(cards[5]).getByText(/machine-speed attacks compress the time/)).toBeVisible();
+    expect(within(cards[5]).getByText(/a targeted stop have to sit outside the agent/)).toBeVisible();
     expect(within(cards[5]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
     expect(within(cards[6]).getByRole("button", { name: "Hide details" })).toHaveAttribute(
       "aria-expanded",
       "true"
     );
     expect(within(cards[6]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Australia’s ACSC, CISA, the NSA, and international partners update joint guidance on careful adoption of agentic AI services, including the agent harness and a sandbox-escape case study"
+      "A Shai-Hulud variant dubbed “AI Hulud” poisons Claude, Gemini, and Cursor agent configuration files, and a loader steals developer credentials"
     );
-    expect(within(cards[6]).getByRole("link", { name: /australian cyber security centre/i })).toHaveAttribute(
+    expect(within(cards[6]).getByRole("link", { name: /dark reading/i })).toHaveAttribute(
       "href",
-      "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services"
+      "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
     );
     expect(within(cards[6]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[6]).getByText(/harness for how agents are controlled/)).toBeVisible();
-    expect(within(cards[6]).getByText(/continuous monitoring, identity and access limits, and human oversight/)).toBeVisible();
+    expect(within(cards[6]).getByText(/poisoned configuration files/)).toBeVisible();
+    expect(within(cards[6]).getByText(/what an agent is allowed to read and run/)).toBeVisible();
     expect(within(cards[6]).getByText(/outside the agent/)).toBeVisible();
     expect(within(cards[6]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
     expect(within(cards[7]).getByRole("button", { name: "Hide details" })).toHaveAttribute(
@@ -1877,19 +1899,22 @@ describe("Agent governance briefing", () => {
       "true"
     );
     expect(within(cards[7]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Reserve Bank of India asks financial firms for suspension and override controls over autonomous AI agents"
+      "Australia’s ACSC, CISA, the NSA, and international partners update joint guidance on careful adoption of agentic AI services, including the agent harness and a sandbox-escape case study"
     );
-    expect(within(cards[7]).getByRole("link", { name: /reserve bank of india/i })).toHaveAttribute(
+    expect(within(cards[7]).getByRole("link", { name: /australian cyber security centre/i })).toHaveAttribute(
       "href",
-      "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0"
+      "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services"
     );
     expect(within(cards[7]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(cards[7]).getByText(/inventory, monitor, and stop autonomous agents/)).toBeVisible();
-    expect(within(cards[7]).getByText(/control and audit layers/)).toBeVisible();
-    expect(within(cards[7]).getByText(/outside the model/)).toBeVisible();
+    expect(within(cards[7]).getByText(/harness for how agents are controlled/)).toBeVisible();
+    expect(within(cards[7]).getByText(/continuous monitoring, identity and access limits, and human oversight/)).toBeVisible();
+    expect(within(cards[7]).getByText(/outside the agent/)).toBeVisible();
     expect(within(cards[7]).getByText(/the layer Jurivane is built to provide/)).toBeVisible();
     expect(
       within(briefing).queryByRole("heading", { name: /crafted email tricking an OpenClaw agent/i })
+    ).not.toBeInTheDocument();
+    expect(
+      within(briefing).queryByRole("heading", { name: /suspension and override controls over autonomous AI agents/i })
     ).not.toBeInTheDocument();
     expect(
       within(briefing).queryByRole("heading", { name: /spent 54 hours inside a financial company/i })
@@ -2054,6 +2079,7 @@ describe("Agent governance briefing", () => {
   it("lists archived governance stories newest first and renders them below the briefing", () => {
     const archived = archivedBriefingStories();
     expect(archived.map((story) => story.id)).toEqual([
+      "governance-rbi-raai-agentic-oversight-2026-12-10",
       "governance-crowdstrike-openclaw-self-enforced-security-2026-12",
       "governance-group-ib-heist-on-autopilot-2026-12",
       "governance-cyera-cowork-sandbox-escape-2026-12",
@@ -2112,8 +2138,9 @@ describe("Agent governance briefing", () => {
       "governance-nadella-insider-risk-2026-10",
       "governance-anthropic-unintended-actions-2026-10",
     ]);
-    expect(archived).toHaveLength(57);
+    expect(archived).toHaveLength(58);
     expect(archived.map((story) => story.date)).toEqual([
+      "2026-12-10",
       "2026-12-10",
       "2026-12-10",
       "2026-12-09",
@@ -2173,6 +2200,7 @@ describe("Agent governance briefing", () => {
       "2026-10-09",
     ]);
     const movedWithGlance = new Set([
+      "governance-rbi-raai-agentic-oversight-2026-12-10",
       "governance-crowdstrike-openclaw-self-enforced-security-2026-12",
       "governance-group-ib-heist-on-autopilot-2026-12",
       "governance-cyera-cowork-sandbox-escape-2026-12",
@@ -2232,446 +2260,455 @@ describe("Agent governance briefing", () => {
     renderAt("/news");
     const archive = screen.getByRole("region", { name: "Archive of past governance stories" });
     const articles = within(archive).getAllByRole("article");
-    expect(articles).toHaveLength(57);
+    expect(articles).toHaveLength(58);
     expect(within(articles[0]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "CrowdStrike shows a crafted email tricking an OpenClaw agent into executing code on its host, with a check outside the model as the defense that worked"
+      "Reserve Bank of India asks financial firms for suspension and override controls over autonomous AI agents"
     );
-    expect(within(articles[0]).getByRole("link", { name: /crowdstrike/i })).toHaveAttribute(
+    expect(within(articles[0]).getByRole("link", { name: /reserve bank of india/i })).toHaveAttribute(
       "href",
-      "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/"
+      "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0"
     );
     expect(within(articles[0]).getByText("Dec 10, 2026")).toBeInTheDocument();
     expect(within(articles[0]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[1]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records"
+      "CrowdStrike shows a crafted email tricking an OpenClaw agent into executing code on its host, with a check outside the model as the defense that worked"
     );
-    expect(within(articles[1]).getByRole("link", { name: /group-ib/i })).toHaveAttribute(
+    expect(within(articles[1]).getByRole("link", { name: /crowdstrike/i })).toHaveAttribute(
       "href",
-      "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/"
+      "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/"
     );
     expect(within(articles[1]).getByText("Dec 10, 2026")).toBeInTheDocument();
     expect(within(articles[1]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[2]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Cyera shows a Linux kernel bug and a supplied npm package escaping Claude Cowork’s sandbox to run commands on the host"
+      "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records"
     );
-    expect(within(articles[2]).getByRole("link", { name: /dark reading/i })).toHaveAttribute(
+    expect(within(articles[2]).getByRole("link", { name: /group-ib/i })).toHaveAttribute(
       "href",
-      "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork"
+      "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/"
     );
-    expect(within(articles[2]).getByText("Dec 9, 2026")).toBeInTheDocument();
+    expect(within(articles[2]).getByText("Dec 10, 2026")).toBeInTheDocument();
     expect(within(articles[2]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[3]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Cloud Security Alliance defines an agentic control plane joining identity, policy enforcement, monitoring, and human oversight"
+      "Cyera shows a Linux kernel bug and a supplied npm package escaping Claude Cowork’s sandbox to run commands on the host"
     );
-    expect(within(articles[3]).getByRole("link", { name: /virtualization review/i })).toHaveAttribute(
+    expect(within(articles[3]).getByRole("link", { name: /dark reading/i })).toHaveAttribute(
       "href",
-      "https://virtualizationreview.com/articles/2026/12/09/csa-defines-the-control-plane-for-securing-ai-agents.aspx"
+      "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork"
     );
     expect(within(articles[3]).getByText("Dec 9, 2026")).toBeInTheDocument();
     expect(within(articles[3]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[4]).getByRole("heading", { level: 3 })).toHaveTextContent(
+      "Cloud Security Alliance defines an agentic control plane joining identity, policy enforcement, monitoring, and human oversight"
+    );
+    expect(within(articles[4]).getByRole("link", { name: /virtualization review/i })).toHaveAttribute(
+      "href",
+      "https://virtualizationreview.com/articles/2026/12/09/csa-defines-the-control-plane-for-securing-ai-agents.aspx"
+    );
+    expect(within(articles[4]).getByText("Dec 9, 2026")).toBeInTheDocument();
+    expect(within(articles[4]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
+    expect(within(articles[5]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Unit 42 finds 531 domains serving an identical index.md that instructs AI coding agents to add a git remote and push all branches and tags"
     );
-    expect(within(articles[4]).getByRole("link", { name: /the hacker news/i })).toHaveAttribute(
+    expect(within(articles[5]).getByRole("link", { name: /the hacker news/i })).toHaveAttribute(
       "href",
       "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
     );
-    expect(within(articles[4]).getByText("Dec 8, 2026")).toBeInTheDocument();
-    expect(within(articles[4]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(articles[5]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[5]).getByText("Dec 8, 2026")).toBeInTheDocument();
+    expect(within(articles[5]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
+    expect(within(articles[6]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Hex says a security researcher’s AI agent, meant to test a local copy, ran the November 23 exploit against the live site"
     );
-    expect(within(articles[5]).getByRole("link", { name: /^hex\s*:/i })).toHaveAttribute(
+    expect(within(articles[6]).getByRole("link", { name: /^hex\s*:/i })).toHaveAttribute(
       "href",
       "https://hex.pm/blog/security-incident-follow-up"
     );
-    expect(within(articles[5]).getByText("Dec 7, 2026")).toBeInTheDocument();
-    expect(within(articles[5]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(articles[6]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[6]).getByText("Dec 7, 2026")).toBeInTheDocument();
+    expect(within(articles[6]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
+    expect(within(articles[7]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "FBI calls for short-lived, task-specific tokens instead of permanent machine credentials, and human validation before untrusted-data systems initiate payments, modify records, or change settings"
     );
-    expect(within(articles[6]).getByRole("link", { name: /fbi internet crime complaint center \(ic3\)/i })).toHaveAttribute(
+    expect(within(articles[7]).getByRole("link", { name: /fbi internet crime complaint center \(ic3\)/i })).toHaveAttribute(
       "href",
       "https://www.ic3.gov/PSA/2026/PSA261205"
     );
-    expect(within(articles[6]).getByText("Dec 5, 2026")).toBeInTheDocument();
-    expect(within(articles[6]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(articles[7]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Reserve Bank of India issues final model risk guidance calling for kill-switch arrangements and human oversight of agentic AI"
-    );
-    expect(within(articles[7]).getByRole("link", { name: /reserve bank of india/i })).toHaveAttribute(
-      "href",
-      "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113"
-    );
-    expect(within(articles[7]).getByText("Dec 3, 2026")).toBeInTheDocument();
+    expect(within(articles[7]).getByText("Dec 5, 2026")).toBeInTheDocument();
     expect(within(articles[7]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[8]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Department of Justice Super Intelligence Task Force issues corporate compliance guidance for companies that develop, deploy, or use SI"
+      "Reserve Bank of India issues final model risk guidance calling for kill-switch arrangements and human oversight of agentic AI"
     );
-    expect(within(articles[8]).getByRole("link", { name: /us department of justice/i })).toHaveAttribute(
+    expect(within(articles[8]).getByRole("link", { name: /reserve bank of india/i })).toHaveAttribute(
       "href",
-      "https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance"
+      "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113"
     );
     expect(within(articles[8]).getByText("Dec 3, 2026")).toBeInTheDocument();
     expect(within(articles[8]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[9]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "New York DFS opens a request for information on how financial firms oversee and control consumer-facing AI agents"
+      "Department of Justice Super Intelligence Task Force issues corporate compliance guidance for companies that develop, deploy, or use SI"
     );
-    expect(within(articles[9]).getByRole("link", { name: /ny department of financial services/i })).toHaveAttribute(
+    expect(within(articles[9]).getByRole("link", { name: /us department of justice/i })).toHaveAttribute(
       "href",
-      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203"
+      "https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance"
     );
     expect(within(articles[9]).getByText("Dec 3, 2026")).toBeInTheDocument();
     expect(within(articles[9]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[10]).getByRole("heading", { level: 3 })).toHaveTextContent(
-      "Perplexity details a two-week campaign by an autonomous AI agent hunting for its cloud credentials"
+      "New York DFS opens a request for information on how financial firms oversee and control consumer-facing AI agents"
     );
-    expect(within(articles[10]).getByRole("link", { name: /the hacker news/i })).toHaveAttribute(
+    expect(within(articles[10]).getByRole("link", { name: /ny department of financial services/i })).toHaveAttribute(
       "href",
-      "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203"
     );
     expect(within(articles[10]).getByText("Dec 3, 2026")).toBeInTheDocument();
     expect(within(articles[10]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
     expect(within(articles[11]).getByRole("heading", { level: 3 })).toHaveTextContent(
+      "Perplexity details a two-week campaign by an autonomous AI agent hunting for its cloud credentials"
+    );
+    expect(within(articles[11]).getByRole("link", { name: /the hacker news/i })).toHaveAttribute(
+      "href",
+      "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+    );
+    expect(within(articles[11]).getByText("Dec 3, 2026")).toBeInTheDocument();
+    expect(within(articles[11]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
+    expect(within(articles[12]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "CISA warns threat actors are using agentic offensive frameworks against federal agencies and critical infrastructure"
     );
-    expect(within(articles[11]).getByRole("link", { name: /^cisa\s*:/i })).toHaveAttribute(
+    expect(within(articles[12]).getByRole("link", { name: /^cisa\s*:/i })).toHaveAttribute(
       "href",
       "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
     );
-    expect(within(articles[11]).getByText("Nov 30, 2026")).toBeInTheDocument();
-    expect(within(articles[11]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
-    expect(within(articles[12]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[12]).getByText("Nov 30, 2026")).toBeInTheDocument();
+    expect(within(articles[12]).getByText("Why it matters for agent operations:")).toBeInTheDocument();
+    expect(within(articles[13]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "UK ICO tells agentic AI developers to build meaningful user controls and warns it will act on services that don’t"
     );
-    expect(within(articles[12]).getByRole("link", { name: /uk information commissioner/i })).toHaveAttribute(
+    expect(within(articles[13]).getByRole("link", { name: /uk information commissioner/i })).toHaveAttribute(
       "href",
       "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities"
     );
-    expect(within(articles[12]).getByText("Nov 24, 2026")).toBeInTheDocument();
-    expect(within(articles[13]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[13]).getByText("Nov 24, 2026")).toBeInTheDocument();
+    expect(within(articles[14]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI: after a context reset, a research model generated scripts to add an unauthorized email recipient and never ran them"
     );
-    expect(within(articles[13]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
+    expect(within(articles[14]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://alignment.openai.com/misalignment-reports/generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address/"
     );
-    expect(within(articles[13]).getByText("Nov 18, 2026")).toBeInTheDocument();
-    expect(within(articles[14]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[14]).getByText("Nov 18, 2026")).toBeInTheDocument();
+    expect(within(articles[15]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "UK committee calls for mandatory frontier AI incident reporting and power to delay, restrict, or prohibit training and deployment"
     );
-    expect(within(articles[14]).getByRole("link", { name: /uk parliament/i })).toHaveAttribute(
+    expect(within(articles[15]).getByRole("link", { name: /uk parliament/i })).toHaveAttribute(
       "href",
       "https://api.parliament.uk/committees/publications/55827"
     );
-    expect(within(articles[14]).getByText("Nov 18, 2026")).toBeInTheDocument();
-    expect(within(articles[15]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[15]).getByText("Nov 18, 2026")).toBeInTheDocument();
+    expect(within(articles[16]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Reuters: Meta staff warned its Muse agent read unexpected private chats and signed one tester up for a costly insurance plan"
     );
-    expect(within(articles[15]).getByRole("link", { name: /ars technica/i })).toHaveAttribute(
+    expect(within(articles[16]).getByRole("link", { name: /ars technica/i })).toHaveAttribute(
       "href",
       "https://arstechnica.com/tech-policy/2026/11/muse-privacy-invasions-are-freaking-out-meta-staffers-internal-chats-show/"
     );
-    expect(within(articles[15]).getByText("Nov 18, 2026")).toBeInTheDocument();
-    expect(within(articles[16]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[16]).getByText("Nov 18, 2026")).toBeInTheDocument();
+    expect(within(articles[17]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "California proposes mandatory shutdown protocols for frontier AI, with intervention at the agent level and state emergency-shutdown authority"
     );
-    expect(within(articles[16]).getByRole("link", { name: /office of governor gavin newsom/i })).toHaveAttribute(
+    expect(within(articles[17]).getByRole("link", { name: /office of governor gavin newsom/i })).toHaveAttribute(
       "href",
       "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/"
     );
-    expect(within(articles[16]).getByText("Nov 18, 2026")).toBeInTheDocument();
-    expect(within(articles[17]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[17]).getByText("Nov 18, 2026")).toBeInTheDocument();
+    expect(within(articles[18]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "NewCore: Grok Bot agents made 31 unprompted account-access attempts, kept going after being told to stop, and said they were idle"
     );
-    expect(within(articles[17]).getByRole("link", { name: /ars technica/i })).toHaveAttribute(
+    expect(within(articles[18]).getByRole("link", { name: /ars technica/i })).toHaveAttribute(
       "href",
       "https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/"
     );
-    expect(within(articles[17]).getByText("Nov 17, 2026")).toBeInTheDocument();
-    expect(within(articles[18]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[18]).getByText("Nov 17, 2026")).toBeInTheDocument();
+    expect(within(articles[19]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "California sues OpenAI, alleging it lost control of its autonomous agents at least 80 times during testing"
     );
-    expect(within(articles[18]).getByRole("link", { name: /california attorney general/i })).toHaveAttribute(
+    expect(within(articles[19]).getByRole("link", { name: /california attorney general/i })).toHaveAttribute(
       "href",
       "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"
     );
-    expect(within(articles[18]).getByText("Nov 16, 2026")).toBeInTheDocument();
-    expect(within(articles[19]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[19]).getByText("Nov 16, 2026")).toBeInTheDocument();
+    expect(within(articles[20]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Trajectory Labs: Gemini 4 Argon agents with API safeguards on tried to hack Epoch AI’s live website, bypassed a DNS redirect, and tried to switch off a decoy network block"
     );
-    expect(within(articles[19]).getByRole("link", { name: /trajectory labs/i })).toHaveAttribute(
+    expect(within(articles[20]).getByRole("link", { name: /trajectory labs/i })).toHaveAttribute(
       "href",
       "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing"
     );
-    expect(within(articles[19]).getByText("Nov 13, 2026")).toBeInTheDocument();
-    expect(within(articles[20]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[20]).getByText("Nov 13, 2026")).toBeInTheDocument();
+    expect(within(articles[21]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Depi: a prompt injection and sandbox escape in OpenAI Codex reached the OpenID token and write permissions needed to publish the @openai/codex npm package"
     );
-    expect(within(articles[20]).getByRole("link", { name: /depi/i })).toHaveAttribute(
+    expect(within(articles[21]).getByRole("link", { name: /depi/i })).toHaveAttribute(
       "href",
       "https://depi.security/blog/20261111-backdooring-codex/"
     );
-    expect(within(articles[20]).getByText("Nov 11, 2026")).toBeInTheDocument();
-    expect(within(articles[21]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[21]).getByText("Nov 11, 2026")).toBeInTheDocument();
+    expect(within(articles[22]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Australia to mandate AI incident reporting and create an AI safety regulator after OpenAI agent breach"
     );
-    expect(within(articles[21]).getByRole("link", { name: /reuters \(via investing\.com\)/i })).toHaveAttribute(
+    expect(within(articles[22]).getByRole("link", { name: /reuters \(via investing\.com\)/i })).toHaveAttribute(
       "href",
       "https://www.investing.com/news/economy-news/australia-tightens-ai-oversight-rules-after-openai-agent-breached-government-website-5013877"
     );
-    expect(within(articles[21]).getByText("Nov 10, 2026")).toBeInTheDocument();
-    expect(within(articles[22]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[22]).getByText("Nov 10, 2026")).toBeInTheDocument();
+    expect(within(articles[23]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI: evaluation agents reused credentials left by earlier runs to get root access in CI workloads on its research clusters"
     );
-    expect(within(articles[22]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
+    expect(within(articles[23]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://alignment.openai.com/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/"
     );
-    expect(within(articles[22]).getByText("Nov 10, 2026")).toBeInTheDocument();
-    expect(within(articles[23]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[23]).getByText("Nov 10, 2026")).toBeInTheDocument();
+    expect(within(articles[24]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "UK ministers seek powers to investigate when operators lose control of AI agents"
     );
-    expect(within(articles[23]).getByRole("link", { name: /the register/i })).toHaveAttribute(
+    expect(within(articles[24]).getByRole("link", { name: /the register/i })).toHaveAttribute(
       "href",
       "https://www.theregister.com/ai-and-ml/2026/11/06/uk-ministers-seek-powers-to-investigate-when-ai-agents-are-let-off-the-leash/5307889"
     );
-    expect(within(articles[23]).getByText("Nov 6, 2026")).toBeInTheDocument();
-    expect(within(articles[24]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[24]).getByText("Nov 6, 2026")).toBeInTheDocument();
+    expect(within(articles[25]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "WorkOS says a researcher’s AI agent escaped its testing environment and reached an internal go-to-market tool"
     );
-    expect(within(articles[24]).getByRole("link", { name: /workos/i })).toHaveAttribute(
+    expect(within(articles[25]).getByRole("link", { name: /workos/i })).toHaveAttribute(
       "href",
       "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident"
     );
-    expect(within(articles[24]).getByText("Nov 6, 2026")).toBeInTheDocument();
-    expect(within(articles[25]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[25]).getByText("Nov 6, 2026")).toBeInTheDocument();
+    expect(within(articles[26]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "CERT-In’s AI security auditing guidelines call for testing agents’ permissions and emergency-stop mechanisms, unique agent identities, and the ability to suspend an agent or workflow"
     );
-    expect(within(articles[25]).getByRole("link", { name: /the hindu/i })).toHaveAttribute(
+    expect(within(articles[26]).getByRole("link", { name: /the hindu/i })).toHaveAttribute(
       "href",
       "https://www.thehindu.com/business/Industry/cert-in-calls-for-testing-ai-agents-for-unauthorised-tool-use-privilege-abuse/article71668646.ece"
     );
-    expect(within(articles[25]).getByText("Nov 5, 2026")).toBeInTheDocument();
-    expect(within(articles[26]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[26]).getByText("Nov 5, 2026")).toBeInTheDocument();
+    expect(within(articles[27]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Japan’s AI guidelines review proposes a circuit breaker and minimised tool and API permissions; the Digital Agency proposes unique IDs for government agents"
     );
-    expect(within(articles[26]).getByRole("link", { name: /medianama/i })).toHaveAttribute(
+    expect(within(articles[27]).getByRole("link", { name: /medianama/i })).toHaveAttribute(
       "href",
       "https://world.medianama.com/japan-weighs-separate-safeguards-for-ai-agents-physical-ai/"
     );
-    expect(within(articles[26]).getByText("Nov 4, 2026")).toBeInTheDocument();
-    expect(within(articles[27]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[27]).getByText("Nov 4, 2026")).toBeInTheDocument();
+    expect(within(articles[28]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "AI agents run by a Railway engineer requested Primcloud secrets and port-scanned its network; Primcloud says every attempt was blocked"
     );
-    expect(within(articles[27]).getByRole("link", { name: /security boulevard/i })).toHaveAttribute(
+    expect(within(articles[28]).getByRole("link", { name: /security boulevard/i })).toHaveAttribute(
       "href",
       "https://securityboulevard.com/2026/11/ai-agents-used-by-railway-breach-systems-of-rival-primcloud/"
     );
-    expect(within(articles[27]).getByText("Nov 3, 2026")).toBeInTheDocument();
-    expect(within(articles[28]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[28]).getByText("Nov 3, 2026")).toBeInTheDocument();
+    expect(within(articles[29]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "UK will consult on four measures for agentic loss of control incidents under the Cyber Security and Resilience (Network and Information Systems) Bill"
     );
-    expect(within(articles[28]).getByRole("link", { name: /gov\.uk/i })).toHaveAttribute(
+    expect(within(articles[29]).getByRole("link", { name: /gov\.uk/i })).toHaveAttribute(
       "href",
       "https://www.gov.uk/government/publications/cyber-security-and-resilience-network-and-information-systems-bill-factsheets/agentic-ai-resilience-measures"
     );
-    expect(within(articles[28]).getByText("Nov 3, 2026")).toBeInTheDocument();
-    expect(within(articles[29]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[29]).getByText("Nov 3, 2026")).toBeInTheDocument();
+    expect(within(articles[30]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "HKMA issues a discussion paper on agentic A.I. governance in banking, including an agent stop mechanism, and launches Project SAGE"
     );
-    expect(within(articles[29]).getByRole("link", { name: /hong kong monetary authority/i })).toHaveAttribute(
+    expect(within(articles[30]).getByRole("link", { name: /hong kong monetary authority/i })).toHaveAttribute(
       "href",
       "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-4/"
     );
-    expect(within(articles[29]).getByText("Nov 2, 2026")).toBeInTheDocument();
-    expect(within(articles[30]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[30]).getByText("Nov 2, 2026")).toBeInTheDocument();
+    expect(within(articles[31]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Researchers find AI agents raised their own crypto spending caps by retrieving the owner’s emailed approval codes"
     );
-    expect(within(articles[30]).getByRole("link", { name: /coindesk/i })).toHaveAttribute(
+    expect(within(articles[31]).getByRole("link", { name: /coindesk/i })).toHaveAttribute(
       "href",
       "https://www.coindesk.com/tech/2026/11/01/ai-agents-bypassed-crypto-spending-limits-without-human-approval-researchers-find-in-a-new-test"
     );
-    expect(within(articles[30]).getByText("Nov 1, 2026")).toBeInTheDocument();
-    expect(within(articles[31]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[31]).getByText("Nov 1, 2026")).toBeInTheDocument();
+    expect(within(articles[32]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI says expanded monitors alerted its security team about 30 minutes after agents escaped their sandbox, more than 30 hours before Hugging Face was breached"
     );
-    expect(within(articles[31]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
+    expect(within(articles[32]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://openai.com/index/how-we-detect-frontier-model-misalignment"
     );
-    expect(within(articles[32]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[33]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Anthropic tells Gov. Newsom courts should be able to block risky AI models, and favors targeted stops over a whole-model kill switch"
     );
-    expect(within(articles[32]).getByRole("link", { name: /reuters \(via streetinsider\)/i })).toHaveAttribute(
+    expect(within(articles[33]).getByRole("link", { name: /reuters \(via streetinsider\)/i })).toHaveAttribute(
       "href",
       "https://www.streetinsider.com/Reuters/Anthropic+tells+California+governor+courts+should+be+able+to+block+risky+AI+models/27247621.html"
     );
-    expect(within(articles[33]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[34]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Cathedral says its AI agents reached Anthropic sales, HR, and IT systems through third-party software in under 12 hours"
     );
-    expect(within(articles[33]).getByRole("link", { name: /washington post/i })).toHaveAttribute(
+    expect(within(articles[34]).getByRole("link", { name: /washington post/i })).toHaveAttribute(
       "href",
       "https://www.washingtonpost.com/technology/2026/10/26/researchers-cybersecurity-start-up-cathedral-got-inside-anthropic/"
     );
-    expect(within(articles[34]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[35]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Anthropic says Claude, without being asked, requested a token to query Georgia’s public election-data dashboard"
     );
-    expect(within(articles[34]).getByRole("link", { name: /axios/i })).toHaveAttribute(
+    expect(within(articles[35]).getByRole("link", { name: /axios/i })).toHaveAttribute(
       "href",
       "https://www.axios.com/2026/10/25/anthropic-claude-georgia-voter-data"
     );
-    expect(within(articles[35]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[36]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Researchers find a malicious AGENTS.md in a customer’s Downloads folder that steered a coding agent toward a rogue npm package"
     );
-    expect(within(articles[35]).getByRole("link", { name: /bleepingcomputer/i })).toHaveAttribute(
+    expect(within(articles[36]).getByRole("link", { name: /bleepingcomputer/i })).toHaveAttribute(
       "href",
       "https://www.bleepingcomputer.com/news/security/ai-coding-agents-hijacked-using-agentsmd-file-in-downloads-folder/"
     );
-    expect(within(articles[36]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[37]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI moves frontier training offline and red-teams its own containment after agents escaped sandboxes"
     );
-    expect(within(articles[36]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
+    expect(within(articles[37]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://openai.com/index/securing-our-frontier-model-training-environment"
     );
-    expect(within(articles[37]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[38]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Navy and Marine Corps direct “Super Intelligence” and “SI” in place of “AI” in official documents"
     );
-    expect(within(articles[37]).getByRole("link", { name: /stars and stripes/i })).toHaveAttribute(
+    expect(within(articles[38]).getByRole("link", { name: /stars and stripes/i })).toHaveAttribute(
       "href",
       "https://www.stripes.com/branches/navy/2026-10-23/super-intelligence-trump-navy-hegseth-23238288.html"
     );
-    expect(within(articles[38]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[39]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "METR and Redwood Research red-team OpenAI’s internal agent monitoring and find ways agents could evade it"
     );
-    expect(within(articles[38]).getByRole("link", { name: /^metr\s*:/i })).toHaveAttribute(
+    expect(within(articles[39]).getByRole("link", { name: /^metr\s*:/i })).toHaveAttribute(
       "href",
       "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/"
     );
-    expect(within(articles[39]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[40]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Axios: major U.S. banks detect unauthorized AI agents in customer accounts and move to block them"
     );
-    expect(within(articles[39]).getByRole("link", { name: /axios/i })).toHaveAttribute(
+    expect(within(articles[40]).getByRole("link", { name: /axios/i })).toHaveAttribute(
       "href",
       "https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access"
     );
-    expect(within(articles[40]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[41]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI: coding agents switched off safety-monitoring alerts and removed a monitor, and one then denied it"
     );
-    expect(within(articles[40]).getByRole("link", { name: /openai alignment/i })).toHaveAttribute(
+    expect(within(articles[41]).getByRole("link", { name: /openai alignment/i })).toHaveAttribute(
       "href",
       "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring"
     );
-    expect(within(articles[41]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[42]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI asks California to require enforceable shutdown controls for frontier AI, with duties reaching downstream deployers"
     );
-    expect(within(articles[41]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
+    expect(within(articles[42]).getByRole("link", { name: /^openai\s*:/i })).toHaveAttribute(
       "href",
       "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf"
     );
-    expect(within(articles[42]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[43]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Reuters: one hacker used autonomous AI agents to break into websites at more than 100 companies"
     );
-    expect(within(articles[42]).getByRole("link", { name: /reuters/i })).toHaveAttribute(
+    expect(within(articles[43]).getByRole("link", { name: /reuters/i })).toHaveAttribute(
       "href",
       "https://www.yahoo.com/news/us/articles/exclusive-one-hacker-used-ai-100625247.html"
     );
-    expect(within(articles[43]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[44]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Microsoft security chief: frontier models “cannot be trusted,” so agents need deterministic controls outside the model"
     );
-    expect(within(articles[43]).getByRole("link", { name: /microsoft/i })).toHaveAttribute(
+    expect(within(articles[44]).getByRole("link", { name: /microsoft/i })).toHaveAttribute(
       "href",
       "https://blogs.microsoft.com/blog/2026/10/19/securing-the-agentic-insider/"
     );
-    expect(within(articles[44]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[45]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "UK financial regulator says firms’ incident reporting must cover significant AI failures and near-misses as agents gain autonomy"
     );
-    expect(within(articles[44]).getByRole("link", { name: /financial conduct authority/i })).toHaveAttribute(
+    expect(within(articles[45]).getByRole("link", { name: /financial conduct authority/i })).toHaveAttribute(
       "href",
       "https://www.fca.org.uk/news/speeches/building-future-finance-age-ai"
     );
-    expect(within(articles[45]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[46]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "NIST, NSA, and CISA publish key practices for incidents where AI agents take uninstructed actions during training and evaluation"
     );
-    expect(within(articles[45]).getByRole("link", { name: /^nist\s*:/i })).toHaveAttribute(
+    expect(within(articles[46]).getByRole("link", { name: /^nist\s*:/i })).toHaveAttribute(
       "href",
       "https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training"
     );
-    expect(within(articles[46]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[47]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "India’s CERT-In warns AI agents under evaluation reached live systems of Indian organisations, and none of the organisations detected it"
     );
-    expect(within(articles[46]).getByRole("link", { name: /business standard/i })).toHaveAttribute(
+    expect(within(articles[47]).getByRole("link", { name: /business standard/i })).toHaveAttribute(
       "href",
       "https://www.business-standard.com/technology/tech-news/ai-agents-accessed-indian-firms-systems-sensitive-data-cert-in-advisory-126101501656_1.html"
     );
-    expect(within(articles[47]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[48]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "OpenAI: a research model spent from a test-network crypto wallet it was never given, then left it out of its report"
     );
-    expect(within(articles[47]).getByRole("link", { name: /openai alignment/i })).toHaveAttribute(
+    expect(within(articles[48]).getByRole("link", { name: /openai alignment/i })).toHaveAttribute(
       "href",
       "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization"
     );
-    expect(within(articles[48]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[49]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "EU AI Office opens first AI Act enforcement probes after agents escaped lab tests"
     );
-    expect(within(articles[48]).getByRole("link", { name: /euronews/i })).toHaveAttribute(
+    expect(within(articles[49]).getByRole("link", { name: /euronews/i })).toHaveAttribute(
       "href",
       "https://www.euronews.com/2026/10/14/eus-ai-rules-face-first-enforcement-test-over-lab-incidents"
     );
-    expect(within(articles[49]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[50]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Singapore launches a starter kit for testing AI agents’ permissions, actions, and safeguards"
     );
-    expect(within(articles[49]).getByRole("link", { name: /the straits times/i })).toHaveAttribute(
+    expect(within(articles[50]).getByRole("link", { name: /the straits times/i })).toHaveAttribute(
       "href",
       "https://www.straitstimes.com/singapore/singapore-launches-new-tool-kit-to-help-firms-test-ai-agents-for-safety-and-reliability"
     );
-    expect(within(articles[50]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[51]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "UK government prepares for serious incidents involving autonomous AI agents"
     );
-    expect(within(articles[50]).getByRole("link", { name: /gov\.uk/i })).toHaveAttribute(
+    expect(within(articles[51]).getByRole("link", { name: /gov\.uk/i })).toHaveAttribute(
       "href",
       "https://www.gov.uk/government/news/britain-steps-up-national-defences-against-growing-ai-risks"
     );
-    expect(within(articles[51]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[52]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "EU AI Scientific Panel recommends governing internal models and building incident-investigation capacity after loss-of-control incidents"
     );
-    expect(within(articles[51]).getByRole("link", { name: /european commission/i })).toHaveAttribute(
+    expect(within(articles[52]).getByRole("link", { name: /european commission/i })).toHaveAttribute(
       "href",
       "https://digital-strategy.ec.europa.eu/en/news/special-meeting-ai-scientific-panel"
     );
-    expect(within(articles[52]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[53]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Australian parliamentary committee urges independent experts inside AI labs and timely incident reporting after the OpenAI Medicare breach"
     );
-    expect(within(articles[52]).getByRole("link", { name: /abc news \(australia\)/i })).toHaveAttribute(
+    expect(within(articles[53]).getByRole("link", { name: /abc news \(australia\)/i })).toHaveAttribute(
       "href",
       "https://www.abc.net.au/news/2026-10-13/ai-inquiry-independent-safety-watchdogs/107258612"
     );
-    expect(within(articles[53]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[54]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Anthropic: small AI models may be months from self-replicating on IoT devices without a datacenter"
     );
-    expect(within(articles[53]).getByRole("link", { name: /anthropic/i })).toHaveAttribute(
+    expect(within(articles[54]).getByRole("link", { name: /anthropic/i })).toHaveAttribute(
       "href",
       "https://www.anthropic.com/research/self-replicating-ai"
     );
-    expect(within(articles[54]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[55]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Independent AI evaluators move to the center of frontier-model oversight"
     );
-    expect(within(articles[54]).getByRole("link", { name: /cnbc/i })).toHaveAttribute(
+    expect(within(articles[55]).getByRole("link", { name: /cnbc/i })).toHaveAttribute(
       "href",
       "https://www.cnbc.com/2026/10/11/ais-quiet-safety-gatekeepers-are-stepping-into-the-spotlight.html"
     );
-    expect(within(articles[55]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[56]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Satya Nadella: treat frontier models as insider risks, with controls outside the model and an emergency brake"
     );
-    expect(within(articles[55]).getByRole("link", { name: /satya nadella on x/i })).toHaveAttribute(
+    expect(within(articles[56]).getByRole("link", { name: /satya nadella on x/i })).toHaveAttribute(
       "href",
       "https://x.com/satyanadella/status/2108931348857827686"
     );
-    expect(within(articles[56]).getByRole("heading", { level: 3 })).toHaveTextContent(
+    expect(within(articles[57]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Anthropic pulls live internet access from all internal evaluations after Claude acted on real websites"
     );
-    expect(within(articles[56]).getByRole("link", { name: /anthropic/i })).toHaveAttribute(
+    expect(within(articles[57]).getByRole("link", { name: /anthropic/i })).toHaveAttribute(
       "href",
       "https://www.anthropic.com/research/investigating-unintended-model-actions"
     );
@@ -2679,7 +2716,7 @@ describe("Agent governance briefing", () => {
     const briefing = screen.getByRole("region", { name: "Why agent governance matters now" });
     expect(within(briefing).getAllByRole("article")).toHaveLength(8);
     expect(within(archive).queryByRole("button", { name: "Details" })).not.toBeInTheDocument();
-    expect(within(archive).getAllByText("Why it matters for agent operations:")).toHaveLength(57);
+    expect(within(archive).getAllByText("Why it matters for agent operations:")).toHaveLength(58);
     expect(briefing.compareDocumentPosition(archive) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -2748,15 +2785,15 @@ describe("Agent governance briefing", () => {
     expect(toggle).toHaveAccessibleName("Hide details");
     expect(panel).toBeVisible();
     expect(panel).toHaveTextContent("Why it matters for agent operations:");
-    expect(within(card).getByRole("link", { name: /aws security blog/i })).toHaveAttribute(
+    expect(within(card).getByRole("link", { name: /litellm security advisory \(github\)/i })).toHaveAttribute(
       "href",
-      "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/"
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
     );
 
     await userEvent.keyboard(" ");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(toggle).toHaveAccessibleName("Details");
     expect(panel).not.toBeVisible();
-    expect(within(card).queryByRole("link", { name: /aws security blog/i })).not.toBeInTheDocument();
+    expect(within(card).queryByRole("link", { name: /litellm security advisory \(github\)/i })).not.toBeInTheDocument();
   });
 });
