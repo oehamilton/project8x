@@ -47,8 +47,26 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-22T23:15:00Z",
+  publishedAt: "2026-12-23T23:25:00Z",
   stories: [
+    {
+      id: "governance-censys-pentestcode-download-sites-2026-12",
+      slotLabel: "Containment",
+      category: "Containment",
+      categorySecondary: "Audit record",
+      summary:
+        "On December 22, 2026, Censys researchers Andrew Northern and Mark Ellzey reported that exposed server files showed a Russian-language operator used PentestCode, an open-source AI penetration-testing agent directed with short Russian instructions, to compromise five public download sites (Vimm’s Lair, MyRealGames, Ziperto, Windows10Download, and ETS2World) between December 20 and 22—swapping downloads for Windows malware across tens of thousands of pages including 129,444 game pages on Vimm’s Lair, 18,792 posts on Ziperto, and 13,442 listings on Windows10Download, creating persistent database admin access and restoring triggers on Vimm’s Lair, and copying account data from MemuPlay and a SoftDeluxe employee application.",
+      headline:
+        "Censys traces Russian-language operator using PentestCode AI agent to swap downloads for malware on five public sites",
+      take:
+        "On December 22, 2026, Censys researchers Andrew Northern and Mark Ellzey reported that exposed server files showed a Russian-language operator used PentestCode, an open-source AI penetration-testing agent directed with short Russian instructions, to compromise five public download sites (Vimm’s Lair, MyRealGames, Ziperto, Windows10Download, and ETS2World) between December 20 and 22—swapping downloads for Windows malware across tens of thousands of pages including 129,444 game pages on Vimm’s Lair, 18,792 posts on Ziperto, and 13,442 listings on Windows10Download, creating persistent database admin access and restoring triggers on Vimm’s Lair, and copying account data from MemuPlay and a SoftDeluxe employee application.",
+      whyItMatters:
+        "When a single operator can direct an AI agent to modify tens of thousands of pages and plant persistent database triggers across multiple sites in two days, organizations need strict containment boundaries, scoped identities, and auditable event records enforced outside the model, which is the layer Jurivane is built to provide.",
+      sourceUrl: "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+      sourceName: "Censys",
+      date: "2026-12-22",
+      status: "current",
+    },
     {
       id: "governance-metr-anthropic-control-assessment-2026-12",
       slotLabel: "Monitoring",
@@ -84,6 +102,24 @@ const governanceBriefing = {
         "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
       sourceName: "JFrog Security Research",
       date: "2026-12-22",
+      status: "current",
+    },
+    {
+      id: "governance-deepmind-realtime-security-oversight-2026-12",
+      slotLabel: "Monitoring",
+      category: "Monitoring",
+      categorySecondary: "Human authority",
+      summary:
+        "On December 21, 2026, Google DeepMind published an early assessment and technical white paper on its real-time security oversight agent—an active defense combining rule-based security controls with selective AI reasoning to inspect autonomous agent actions across multi-step workflows before execution, automatically blocking detected threats and pausing high-stakes moves for approval or stopping them outright—reporting four times fewer successful attacks than a purely AI-based monitor while protecting tens of millions of live internal developer actions at Google and beginning rollout in Google Antigravity Auto mode and Gemini app code execution.",
+      headline:
+        "Google DeepMind publishes early assessment of real-time security oversight agent governing autonomous actions before execution",
+      take:
+        "On December 21, 2026, Google DeepMind published an early assessment and technical white paper on its real-time security oversight agent—an active defense combining rule-based security controls with selective AI reasoning to inspect autonomous agent actions across multi-step workflows before execution, automatically blocking detected threats and pausing high-stakes moves for approval or stopping them outright—reporting four times fewer successful attacks than a purely AI-based monitor while protecting tens of millions of live internal developer actions at Google and beginning rollout in Google Antigravity Auto mode and Gemini app code execution.",
+      whyItMatters:
+        "Google DeepMind’s own conclusion that static rules alone struggle with open-ended tasks and standalone AI monitors can be fooled reinforces why enterprise agent operations require pre-action governance, external monitoring, and human stop authority outside the base model, which is the layer Jurivane is built to provide.",
+      sourceUrl: "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      sourceName: "Google DeepMind",
+      date: "2026-12-21",
       status: "current",
     },
     {
@@ -178,7 +214,7 @@ const governanceBriefing = {
         "https://www.helpnetsecurity.com/2026/12/16/bloom-unauthorized-ai-commands-report/",
       sourceName: "Help Net Security",
       date: "2026-12-16",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-jfrog-hugging-face-agent-takeout-2026-12",
@@ -197,7 +233,7 @@ const governanceBriefing = {
         "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
       sourceName: "JFrog Security Research",
       date: "2026-12-15",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-microsoft-serdia-agentic-supply-chain-2026-12",
