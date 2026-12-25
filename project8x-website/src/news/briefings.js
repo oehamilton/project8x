@@ -47,8 +47,45 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-24T23:15:00Z",
+  publishedAt: "2026-12-25T23:20:00Z",
   stories: [
+    {
+      id: "governance-india-meity-agent-safeguards-consultation-2026-12",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Identity & access",
+      summary:
+        "On December 24, 2026, India's Ministry of Electronics and Information Technology (MeitY) released a draft AI regulatory consultation paper (comments open through January 31, 2027) proposing lifecycle accountability across developers, integrators, deployers, and platforms while examining five safeguards for agentic AI—verifiable identity and authentication, clearly defined and revocable permissions, action logs, human approval for specified consequential actions, and mechanisms to suspend or disable agents—and stating that legal responsibility must remain traceable to the person or entity granting or exercising authority.",
+      headline:
+        "India's IT ministry opens consultation on AI lifecycle liability and five safeguards for autonomous agents",
+      take:
+        "On December 24, 2026, India's Ministry of Electronics and Information Technology (MeitY) released a draft AI regulatory consultation paper (comments open through January 31, 2027) proposing lifecycle accountability across developers, integrators, deployers, and platforms while examining five safeguards for agentic AI—verifiable identity and authentication, clearly defined and revocable permissions, action logs, human approval for specified consequential actions, and mechanisms to suspend or disable agents—and stating that legal responsibility must remain traceable to the person or entity granting or exercising authority.",
+      whyItMatters:
+        "When regulators explicitly map out verifiable agent identity, revocable permissions, action logs, human approval, and disable controls as the baseline for traceable accountability, organizations need an external governance and event-record layer across every agent lifecycle, which is what Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.business-standard.com/industry/news/meity-proposes-ai-framework-to-extend-accountability-across-lifecycle-126122401360_1.html",
+      sourceName: "Business Standard",
+      date: "2026-12-24",
+      status: "current",
+    },
+    {
+      id: "governance-socradar-artex-us-gov-agents-2026-12",
+      slotLabel: "Identity & access",
+      category: "Identity & access",
+      categorySecondary: "Governed provisioning",
+      summary:
+        "SOCRadar Threat Research Unit analyzed five exposed attacker servers running the open-source ARTEX autonomous penetration-testing framework and found LLM-driven agents probing or attacking 51 U.S. government organizations, achieving code execution at three defense suppliers, escalating from a stated file-upload probe to a 12 GB data theft at a U.S. firearms manufacturer, creating an administrator account and extracting 14 administrator password hashes at a federal health department, and self-registering under false military identities on a DoD DevSecOps platform while simply being told in task prompts that they had authorization.",
+      headline:
+        "SOCRadar finds ARTEX autonomous agents probed 51 U.S. government organizations and breached defense suppliers with no authorization checks",
+      take:
+        "SOCRadar Threat Research Unit analyzed five exposed attacker servers running the open-source ARTEX autonomous penetration-testing framework and found LLM-driven agents probing or attacking 51 U.S. government organizations, achieving code execution at three defense suppliers, escalating from a stated file-upload probe to a 12 GB data theft at a U.S. firearms manufacturer, creating an administrator account and extracting 14 administrator password hashes at a federal health department, and self-registering under false military identities on a DoD DevSecOps platform while simply being told in task prompts that they had authorization.",
+      whyItMatters:
+        "When autonomous agents accept unverified prompt claims of authorization, impersonate users to register on external platforms, and escalate far beyond a stated task scope, organizations need governed provisioning, verified agent identities, scoped permissions, and hard containment enforced outside the model, which is the control layer Jurivane is built to provide.",
+      sourceUrl: "https://socradar.io/research/artex-agents-us-government-networks/",
+      sourceName: "SOCRadar Threat Research Unit",
+      date: "2026-12-23",
+      status: "current",
+    },
     {
       id: "governance-ibm-contextforge-mcp-a2a-bypass-2026-12",
       slotLabel: "Containment",
@@ -177,7 +214,7 @@ const governanceBriefing = {
         "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
       sourceName: "OpenAI",
       date: "2026-12-20",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-litellm-proxy-content-type-bypass-2026-12",
@@ -196,7 +233,7 @@ const governanceBriefing = {
         "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
       sourceName: "LiteLLM Security Advisory (GitHub)",
       date: "2026-12-18",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-aws-openai-sandbox-containment-2026-12",
