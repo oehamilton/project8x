@@ -47,8 +47,45 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-25T23:20:00Z",
+  publishedAt: "2026-12-28T23:15:00Z",
   stories: [
+    {
+      id: "governance-korea-pipc-agentic-ai-privacy-guide-2026-12",
+      slotLabel: "Human authority",
+      category: "Human authority",
+      categorySecondary: "Identity & access",
+      summary:
+        "On December 28, 2026, South Korea’s Personal Information Protection Commission issued an Agentic AI Personal Information Processing Guide and revised its AI Privacy Risk Management Model for agentic AI, stating that responsibility for personal data stays with the operator even when an agent processes data autonomously, setting out roles among participating operators, and recommending least-privilege access so agents access only what their task needs.",
+      headline:
+        "South Korea’s PIPC issues agentic AI privacy guide keeping operator responsibility and least-privilege access",
+      take:
+        "On December 28, 2026, South Korea’s Personal Information Protection Commission issued an Agentic AI Personal Information Processing Guide and revised its AI Privacy Risk Management Model for agentic AI, stating that responsibility for personal data stays with the operator even when an agent processes data autonomously, setting out roles among participating operators, and recommending least-privilege access so agents access only what their task needs.",
+      whyItMatters:
+        "When a privacy regulator keeps personal-data responsibility with the operator, asks participating operators to define their roles, and recommends that agents receive only the access a task needs, organizations need scoped agent permissions, operator accountability, and an auditable record of what each agent accessed, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+      sourceName: "Personal Information Protection Commission",
+      date: "2026-12-28",
+      status: "current",
+    },
+    {
+      id: "governance-pluto-ui-tars-mcp-cve-2026-81735-2026-12",
+      slotLabel: "Identity & access",
+      category: "Identity & access",
+      categorySecondary: "Containment",
+      summary:
+        "On December 28, 2026, Pluto Security reported that CVE-2026-81735 (CVSS 10.0) in ByteDance UI-TARS-desktop MCP servers (@agent-infra/mcp-server-commands, @agent-infra/mcp-server-filesystem, and mcp-http-server) is being actively exploited, because in HTTP mode the servers listen on all interfaces with no authentication and expose a run_command shell tool, after VulnCheck added the flaw to its Known Exploited Vulnerabilities catalog on December 26, 2026, and that a July GitHub fix was never published to npm so @latest still installs vulnerable code.",
+      headline:
+        "Pluto Security reports active exploitation of CVSS 10.0 UI-TARS MCP flaw CVE-2026-81735 while npm still installs vulnerable code",
+      take:
+        "On December 28, 2026, Pluto Security reported that CVE-2026-81735 (CVSS 10.0) in ByteDance UI-TARS-desktop MCP servers (@agent-infra/mcp-server-commands, @agent-infra/mcp-server-filesystem, and mcp-http-server) is being actively exploited, because in HTTP mode the servers listen on all interfaces with no authentication and expose a run_command shell tool, after VulnCheck added the flaw to its Known Exploited Vulnerabilities catalog on December 26, 2026, and that a July GitHub fix was never published to npm so @latest still installs vulnerable code.",
+      whyItMatters:
+        "When agent tool servers can be reached without authentication and a known exploited command-execution flaw still ships through the default package install, organizations need identity checks, scoped tool access, and containment of what each agent server can run, which is the layer Jurivane is built to provide.",
+      sourceUrl: "https://pluto.security/blog/cvss-10-in-bytedance/",
+      sourceName: "Pluto Security",
+      date: "2026-12-28",
+      status: "current",
+    },
     {
       id: "governance-india-meity-agent-safeguards-consultation-2026-12",
       slotLabel: "Human authority",
@@ -177,7 +214,7 @@ const governanceBriefing = {
         "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
       sourceName: "JFrog Security Research",
       date: "2026-12-22",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-deepmind-realtime-security-oversight-2026-12",
@@ -195,7 +232,7 @@ const governanceBriefing = {
       sourceUrl: "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
       sourceName: "Google DeepMind",
       date: "2026-12-21",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-openai-eim1-goal-drift-misconfiguration-2026-12",
