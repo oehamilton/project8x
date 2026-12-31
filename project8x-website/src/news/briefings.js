@@ -47,8 +47,27 @@ const governanceBriefing = {
         "Rules now expect people to stay in charge. Jurivane is built so authorized people set scope, approve actions, and hold stop authority.",
     },
   ],
-  publishedAt: "2026-12-30T23:20:00Z",
+  publishedAt: "2026-12-31T23:30:00Z",
   stories: [
+    {
+      id: "governance-five-governors-ai-shutdown-framework-2026-12",
+      slotLabel: "Targeted stop",
+      category: "Targeted stop",
+      categorySecondary: "Human authority",
+      summary:
+        "On December 30, 2026, Governors Mikie Sherrill of New Jersey, Josh Shapiro of Pennsylvania, Matt Meyer of Delaware, Abigail Spanberger of Virginia, and Wes Moore of Maryland published a Washington Post opinion setting out a common state framework with five principles—immediate disclosure of imminent safety threats with whistleblower protections, government emergency authority to order developers to halt systems posing an immediate threat to human life, greater developer liability, oversight so developers cannot remove human supervision from recursive self-improvement, and independent pre- and post-release safety testing paid for by developers—and argued that the “we only supply tools” defense weakens as autonomous agents initiate and execute actions without direct human involvement, while the piece remains an op-ed framework with no legislative text yet.",
+      headline:
+        "Five governors call for emergency shutdown authority over dangerous AI systems",
+      take:
+        "On December 30, 2026, Governors Mikie Sherrill of New Jersey, Josh Shapiro of Pennsylvania, Matt Meyer of Delaware, Abigail Spanberger of Virginia, and Wes Moore of Maryland published a Washington Post opinion setting out a common state framework with five principles—immediate disclosure of imminent safety threats with whistleblower protections, government emergency authority to order developers to halt systems posing an immediate threat to human life, greater developer liability, oversight so developers cannot remove human supervision from recursive self-improvement, and independent pre- and post-release safety testing paid for by developers—and argued that the “we only supply tools” defense weakens as autonomous agents initiate and execute actions without direct human involvement, while the piece remains an op-ed framework with no legislative text yet.",
+      whyItMatters:
+        "When elected officials ask for legal power to halt AI systems that pose an immediate threat to human life, operators need a reliable, auditable way to stop, contain, and account for the agents they run, which is the layer Jurivane is built to provide.",
+      sourceUrl:
+        "https://www.washingtonpost.com/opinions/2026/12/30/five-democratic-governors-rein-ai-before-its-too-late/",
+      sourceName: "The Washington Post",
+      date: "2026-12-30",
+      status: "current",
+    },
     {
       id: "governance-korea-fsc-ai-agent-financial-pilot-2026-12",
       slotLabel: "Identity & access",
@@ -195,7 +214,7 @@ const governanceBriefing = {
         "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
       sourceName: "Microsoft Security Blog",
       date: "2026-12-23",
-      status: "current",
+      status: "archived",
     },
     {
       id: "governance-censys-pentestcode-download-sites-2026-12",
